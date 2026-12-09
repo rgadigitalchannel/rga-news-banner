@@ -1,0 +1,3098 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RGA DIGITAL SEVA – NEWS STUDIO</title>
+  <!-- Google Fonts for Multiple Crisp Hindi Devanagari & English Typography Options -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Hind:wght@500;600;700&family=Inter:wght@600;700;800;900&family=Mukta:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&family=Poppins:wght@500;600;700;800&family=Tiro+Devanagari+Hindi:ital@0;1&family=Yatra+One&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --header-bg: #0B1F44;
+      --strip-bg: #C81E1E;
+      --whatsapp: #128C7E;
+      --whatsapp-dark: #075E54;
+      --hindi-font: 'Noto Sans Devanagari', 'Mukta', 'Hind', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+      background-color: #F1F5F9;
+      color: #0F172A;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    .font-hindi {
+      font-family: var(--hindi-font);
+    }
+
+    .font-ui {
+      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+    }
+
+    /* Exact A4 Portrait Canvas Dimensions (210mm x 297mm @ 96 DPI = 794px x 1123px) */
+    #a4-master-banner {
+      width: 794px;
+      height: 1123px;
+      background: #F1F5F9;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      user-select: none;
+      box-shadow: 0 25px 50px -12px rgba(11, 31, 68, 0.28);
+      border: 1px solid #CBD5E1;
+    }
+
+    /* Dynamic Header Pattern */
+    .header-pattern {
+      background-color: var(--header-bg);
+      background-image:
+        radial-gradient(circle at 92% 18%, rgba(255, 255, 255, 0.14) 1.5px, transparent 1.5px),
+        radial-gradient(circle at 8% 82%, rgba(255, 255, 255, 0.12) 2px, transparent 2px);
+      background-size: 26px 26px;
+    }
+
+    /* Diagonal Transparent Light-Red Watermark OVERLAY across entire banner */
+    .watermark-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 50;
+      overflow: hidden;
+    }
+
+    .watermark-text {
+      transform: rotate(-32deg);
+      color: rgba(200, 30, 30, var(--wm-opacity, 0.08));
+      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+      font-weight: 900;
+      font-size: 62px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      text-align: center;
+      line-height: 1.15;
+    }
+
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #E2E8F0;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94A3B8;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748B;
+    }
+
+    /* Dedicated A4 Portrait Print Styling */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+      body * {
+        visibility: hidden !important;
+      }
+      #a4-master-banner,
+      #a4-master-banner * {
+        visibility: visible !important;
+      }
+      #a4-master-banner {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        transform: none !important;
+        box-shadow: none !important;
+        border: none !important;
+        margin: 0 !important;
+        z-index: 999999 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ======================================================================
+       GLOBAL TOP NAVIGATION HEADER
+       ====================================================================== -->
+  <header class="bg-[#0B1F44] text-white sticky top-0 z-40 shadow-lg border-b border-white/10">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <button onclick="switchTab('dashboard')" class="flex items-center gap-3 text-left group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-[#C81E1E] flex items-center justify-center font-black text-white text-sm tracking-tighter shadow-md group-hover:scale-105 transition-transform">
+          RGA
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-black text-base sm:text-lg tracking-tight text-white">
+              RGA DIGITAL SEVA – NEWS STUDIO
+            </span>
+            <span class="hidden md:inline-block text-[10px] font-extrabold uppercase tracking-widest bg-white/10 text-amber-300 px-2 py-0.5 rounded">
+              PRO EDITION
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-300 hidden sm:block">
+            Permanent Master Template • Notice Attachment &amp; Custom Theme Engine
+          </p>
+        </div>
+      </button>
+
+      <!-- Navigation Tabs -->
+      <nav id="main-nav" class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto max-w-full pb-1 sm:pb-0">
+        <button data-tab="dashboard" onclick="switchTab('dashboard')" class="nav-btn flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition bg-[#C81E1E] text-white shadow">
+          <span>📊 Dashboard</span>
+        </button>
+        <button data-tab="studio" onclick="switchTab('studio')" class="nav-btn flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition text-slate-200 hover:bg-white/10">
+          <span>📰 Banner Studio</span>
+        </button>
+        <button data-tab="qr-manager" onclick="switchTab('qr-manager')" class="nav-btn flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition text-slate-200 hover:bg-white/10">
+          <span>📱 QR Asset Manager</span>
+          <span id="nav-qr-alert" class="hidden w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+        </button>
+        <button data-tab="history" onclick="switchTab('history')" class="nav-btn flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition text-slate-200 hover:bg-white/10">
+          <span>🗂️ History</span>
+          <span id="nav-history-count" class="text-[10px] px-1.5 py-0.2 rounded-full font-extrabold bg-white/15 text-white">0</span>
+        </button>
+        <button data-tab="settings" onclick="switchTab('settings')" class="nav-btn flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition text-slate-200 hover:bg-white/10">
+          <span>⚙️ Brand Settings</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       MISSING ORIGINAL QR CODE GLOBAL ALERT STRIP
+       ====================================================================== -->
+  <div id="global-qr-warning" class="hidden bg-amber-50 border-b border-amber-300 px-4 py-2.5">
+    <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2 text-amber-950 text-xs sm:text-sm font-semibold">
+        <span class="text-base">⚠️</span>
+        <span>
+          <strong>Original QR Code Missing:</strong> कृपया पहले QR Asset Manager में अपना असली WhatsApp QR Code अपलोड करें।
+        </span>
+      </div>
+      <button onclick="switchTab('qr-manager')" class="bg-[#0B1F44] hover:bg-slate-800 text-white text-xs font-extrabold px-3.5 py-1.5 rounded-lg transition">
+        Upload Original QR Now →
+      </button>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MAIN APPLICATION CONTAINER
+       ====================================================================== -->
+  <main class="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-6">
+
+    <!-- ====================================================================
+         VIEW 1: MAIN DASHBOARD (ALL 7 REQUIRED CARDS)
+         ==================================================================== -->
+    <section id="view-dashboard" class="view-section space-y-6">
+      <div class="bg-gradient-to-r from-[#0B1F44] via-[#122D61] to-[#0B1F44] rounded-2xl p-6 sm:p-8 text-white shadow-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 border border-slate-800">
+        <div class="space-y-2 max-w-2xl">
+          <div class="inline-flex items-center gap-2 bg-[#C81E1E] text-white text-[11px] font-black uppercase tracking-widest px-3 py-1 rounded-full">
+            <span>★ SINGLE-TEMPLATE NEWS AUTOMATION</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-black tracking-tight">
+            RGA DIGITAL SEVA – NEWS STUDIO
+          </h1>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            अब आप समाचार बिंदुओं के साथ <strong class="text-amber-300">दाईं ओर आधिकारिक नोटिस / परिपत्र (Official Notice Image)</strong> भी लगा सकते हैं, और अपनी पसंद के अनुसार <strong class="text-white">हैडर कलर, स्ट्रिप कलर व हिंदी फ़ॉन्ट</strong> बदल सकते हैं।
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <button onclick="switchTab('studio')" class="bg-[#C81E1E] hover:bg-red-700 text-white font-extrabold text-sm px-6 py-3.5 rounded-xl shadow-lg transition transform hover:-translate-y-0.5">
+            + Create New Banner
+          </button>
+          <button onclick="switchTab('qr-manager')" class="bg-white text-[#0B1F44] hover:bg-slate-100 font-extrabold text-sm px-5 py-3.5 rounded-xl shadow transition">
+            📱 QR Code Settings
+          </button>
+        </div>
+      </div>
+
+      <!-- Top 4 Cards Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div onclick="switchTab('studio')" class="cursor-pointer bg-white rounded-2xl p-5 border-2 border-[#C81E1E]/25 hover:border-[#C81E1E] shadow-sm hover:shadow-md transition group flex flex-col justify-between">
+          <div class="flex items-start justify-between">
+            <div class="w-12 h-12 rounded-xl bg-red-50 text-[#C81E1E] flex items-center justify-center text-2xl font-black group-hover:bg-[#C81E1E] group-hover:text-white transition">
+              📰
+            </div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#C81E1E] bg-red-50 px-2.5 py-1 rounded-full">
+              STUDIO
+            </span>
+          </div>
+          <div class="mt-4">
+            <h2 class="text-lg font-black text-[#0B1F44] group-hover:text-[#C81E1E] transition">
+              1. Create New Banner
+            </h2>
+            <p class="text-xs text-slate-500 mt-1">
+              हिंदी समाचार, दाईं ओर नोटिस अपलोड, कलर व फ़ॉन्ट कस्टमाइज़ करें।
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-[#0B1F44]">
+            <span>Launch Studio</span>
+            <span>→</span>
+          </div>
+        </div>
+
+        <div onclick="switchTab('history')" class="cursor-pointer bg-white rounded-2xl p-5 border border-slate-200 hover:border-[#0B1F44] shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div class="flex items-start justify-between">
+            <div class="w-12 h-12 rounded-xl bg-blue-50 text-[#0B1F44] flex items-center justify-center text-2xl">
+              📈
+            </div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">
+              LOCAL DB
+            </span>
+          </div>
+          <div class="mt-4">
+            <div id="dash-total-banners" class="text-3xl font-black text-[#0B1F44]">0</div>
+            <h2 class="text-sm font-extrabold text-slate-700 mt-0.5">2. Total Banners Created</h2>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-500">
+            <span>Saved in IndexedDB</span>
+            <span class="text-[#0B1F44] font-bold">View All →</span>
+          </div>
+        </div>
+
+        <div onclick="switchTab('qr-manager')" id="dash-qr-card" class="cursor-pointer bg-white rounded-2xl p-5 border border-slate-200 hover:border-[#0B1F44] shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div class="flex items-start justify-between">
+            <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-2xl">
+              📱
+            </div>
+            <span id="dash-qr-badge" class="text-[11px] font-extrabold uppercase tracking-wider text-amber-900 bg-amber-100 px-2.5 py-1 rounded-full">
+              NOT SET
+            </span>
+          </div>
+          <div class="mt-4">
+            <h2 class="text-lg font-black text-[#0B1F44]">5. QR Code Settings</h2>
+            <p id="dash-qr-desc" class="text-xs text-slate-500 mt-1">
+              Upload and lock your authentic WhatsApp QR Code asset.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-[#0B1F44]">
+            <span>Manage QR Asset</span>
+            <span>→</span>
+          </div>
+        </div>
+
+        <div onclick="switchTab('settings')" class="cursor-pointer bg-white rounded-2xl p-5 border border-slate-200 hover:border-[#0B1F44] shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div class="flex items-start justify-between">
+            <div class="w-12 h-12 rounded-xl bg-slate-100 text-[#0B1F44] flex items-center justify-center text-2xl">
+              🛡️
+            </div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#0B1F44] bg-blue-50 px-2.5 py-1 rounded-full">
+              ✏️ EDITABLE
+            </span>
+          </div>
+          <div class="mt-4">
+            <h2 class="text-lg font-black text-[#0B1F44]">6. Brand Settings</h2>
+            <p class="text-xs text-slate-500 mt-1">
+              Edit every word on the poster: header, footer, watermark &amp; badges.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-[#0B1F44]">
+            <span>Open Word Manager</span>
+            <span>→</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom 3 Cards Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+            <h3 class="font-black text-[#0B1F44] text-base">3. Recent Banners</h3>
+            <button onclick="switchTab('history')" class="text-xs font-bold text-[#C81E1E] hover:underline">
+              View All
+            </button>
+          </div>
+          <div id="dash-recent-banners" class="flex-1 mt-3 space-y-2.5">
+            <p class="text-xs text-slate-400 py-8 text-center">No banners saved yet.</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+              <h3 class="font-black text-[#0B1F44] text-base">4. Saved Templates</h3>
+              <span class="text-[10px] font-extrabold bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full">
+                1 PERMANENT MASTER
+              </span>
+            </div>
+            <div class="mt-4 p-4 rounded-xl bg-gradient-to-br from-[#0B1F44] to-slate-900 text-white border border-slate-700">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-300">
+                  MASTER IDENTITY TEMPLATE
+                </span>
+                <span class="text-[10px] font-bold bg-[#C81E1E] px-2 py-0.5 rounded">A4 210×297mm</span>
+              </div>
+              <h4 class="font-black text-base mt-1">RGA DIGITAL SEVA BULLETIN</h4>
+              <ul class="mt-2.5 space-y-1 text-[11px] text-slate-300">
+                <li>• Customizable Header &amp; Headline Strip Colors</li>
+                <li>• 7 Hindi Fonts + Font Size Scale Control</li>
+                <li>• Right-Side Official Notice / Circular Slot</li>
+                <li>• Fixed Original QR Code Slot (Bottom-Right)</li>
+              </ul>
+            </div>
+          </div>
+          <button onclick="switchTab('studio')" class="mt-4 w-full bg-[#0B1F44] hover:bg-slate-800 text-white text-xs font-extrabold py-2.5 rounded-xl transition">
+            Use Master Template Now →
+          </button>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+            <h3 class="font-black text-[#0B1F44] text-base">7. Download History</h3>
+            <span id="dash-download-count" class="text-xs font-bold text-slate-500">0 Exports</span>
+          </div>
+          <div id="dash-download-logs" class="flex-1 mt-3 space-y-2.5">
+            <p class="text-xs text-slate-400 py-8 text-center">No PDF or PNG downloads yet.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 2: TWO-PANEL LIVE PREVIEW BANNER STUDIO
+         ==================================================================== -->
+    <section id="view-studio" class="view-section hidden">
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+        <!-- LEFT PANEL: HINDI NEWS EDITOR + NOTICE UPLOAD + COLOR/FONT CONTROLS (5 Columns) -->
+        <div class="xl:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+            <div>
+              <h2 class="text-lg font-black text-[#0B1F44]">News Bulletin Editor</h2>
+              <p class="text-xs text-slate-500">
+                Live updates on right •
+                <button type="button" onclick="switchTab('settings')" class="text-[#C81E1E] font-bold underline">
+                  Edit Header/Footer Words ↗
+                </button>
+              </p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="loadSamplePreset(0)" class="text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1.5 rounded-lg transition">
+                Sample 1
+              </button>
+              <button type="button" onclick="loadSamplePreset(1)" class="text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1.5 rounded-lg transition">
+                Sample 2
+              </button>
+              <button type="button" onclick="resetEditorForm()" class="text-[11px] font-bold bg-red-50 hover:bg-red-100 text-[#C81E1E] px-2.5 py-1.5 rounded-lg transition">
+                Reset Form
+              </button>
+            </div>
+          </div>
+
+          <!-- A4 Overflow Warning Box -->
+          <div id="studio-overflow-alert" class="hidden bg-amber-50 border-l-4 border-amber-500 p-3.5 rounded-r-xl text-amber-950 text-xs space-y-1">
+            <div class="font-black text-amber-900" id="studio-overflow-title">
+              ⚠️ A4 Page Capacity Warning
+            </div>
+            <p class="leading-relaxed">
+              सामग्री एक A4 पेज की सीमा से अधिक हो रही है। कृपया बुलेट पॉइंट छोटा करें या फ़ॉन्ट स्केल थोड़ा कम करें ताकि कोई भी शब्द कटे नहीं।
+            </p>
+          </div>
+
+          <!-- APPEARANCE & TYPOGRAPHY (HEADER COLOR, STRIP COLOR, FONT) -->
+          <div class="bg-slate-50 rounded-xl border border-slate-200 p-3.5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black uppercase tracking-wider text-[#0B1F44]">
+                🎨 रंग और फ़ॉन्ट कस्टमाइज़ेशन (Color &amp; Font)
+              </span>
+              <button type="button" onclick="resetThemeAppearance()" class="text-[11px] font-bold text-[#C81E1E] hover:underline">
+                Default Theme
+              </button>
+            </div>
+
+            <!-- Header Background Color Swatches + Picker -->
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="text-[11px] font-extrabold text-slate-700">Header Background Color (हैडर रंग)</label>
+                <span id="header-color-hex" class="text-[10px] font-mono font-bold text-slate-500">#0B1F44</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="setHeaderColor('#0B1F44')" title="Classic RGA Navy" style="background:#0B1F44;" class="w-6 h-6 rounded-full border-2 border-white shadow ring-1 ring-slate-300 hover:scale-110 transition"></button>
+                <button type="button" onclick="setHeaderColor('#1E1B4B')" title="Royal Indigo" style="background:#1E1B4B;" class="w-6 h-6 rounded-full border-2 border-white shadow ring-1 ring-slate-300 hover:scale-110 transition"></button>
+                <button type="button" onclick="setHeaderColor('#064E3B')" title="Deep Emerald" style="background:#064E3B;" class="w-6 h-6 rounded-full border-2 border-white shadow ring-1 ring-slate-300 hover:scale-110 transition"></button>
+                <button type="button" onclick="setHeaderColor('#7F1D1D')" title="Crimson Dark" style="background:#7F1D1D;" class="w-6 h-6 rounded-full border-2 border-white shadow ring-1 ring-slate-300 hover:scale-110 transition"></button>
+                <button type="button" onclick="setHeaderColor('#0F172A')" title="Slate Charcoal" style="background:#0F172A;" class="w-6 h-6 rounded-full border-2 border-white shadow ring-1 ring-slate-300 hover:scale-110 transition"></button>
+                <button type="button" onclick="setHeaderColor('#9A3412')" title="Saffron Brown" style="background:#9A3412;" class="w-6 h-6 rounded-full border-2 border-white shadow ring-1 ring-slate-300 hover:scale-110 transition"></button>
+                <label class="inline-flex items-center gap-1.5 bg-white border border-slate-300 rounded-lg px-2 py-1 text-[11px] font-bold text-slate-700 cursor-pointer hover:bg-slate-100">
+                  <span>Custom:</span>
+                  <input id="picker-header-color" type="color" value="#0B1F44" oninput="setHeaderColor(this.value)" class="w-5 h-5 border-0 p-0 bg-transparent cursor-pointer" />
+                </label>
+              </div>
+            </div>
+
+            <!-- Headline Strip & Accent Color Swatches + Picker -->
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="text-[11px] font-extrabold text-slate-700">Headline Strip &amp; Accent Color (पट्टी रंग)</label>
+                <span id="strip-color-hex" class="text-[10px] font-mono font-bold text-slate-500">#C81E1E</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="setStripColor('#C81E1E')" title="Breaking Red" style="background:#C81E1E;" class="w-6 h-6 rounded-full border-2 border-white shadow ring-1 ring-slate-300 hover:scale-110 transition"></button>
+                <button type="button" onclick="setStripColor('#EA580C')" title="Deep Orange" style="background:#EA580C;" class="w-6 h-6 rounded-full border-2 border-white shadow ring-1 ring-slate-300 hover:scale-110 transition"></button>
+                <button type="button" onclick="setStripColor('#1D4ED8')" title="Royal Blue" style="background:#1D4ED8;" class="w-6 h-6 rounded-full border-2 border-white shadow ring-1 ring-slate-300 hover:scale-110 transition"></button>
+                <button type="button" onclick="setStripColor('#15803D')" title="Forest Green" style="background:#15803D;" class="w-6 h-6 rounded-full border-2 border-white shadow ring-1 ring-slate-300 hover:scale-110 transition"></button>
+                <button type="button" onclick="setStripColor('#7E22CE')" title="Royal Purple" style="background:#7E22CE;" class="w-6 h-6 rounded-full border-2 border-white shadow ring-1 ring-slate-300 hover:scale-110 transition"></button>
+                <button type="button" onclick="setStripColor('#991B1B')" title="Maroon" style="background:#991B1B;" class="w-6 h-6 rounded-full border-2 border-white shadow ring-1 ring-slate-300 hover:scale-110 transition"></button>
+                <label class="inline-flex items-center gap-1.5 bg-white border border-slate-300 rounded-lg px-2 py-1 text-[11px] font-bold text-slate-700 cursor-pointer hover:bg-slate-100">
+                  <span>Custom:</span>
+                  <input id="picker-strip-color" type="color" value="#C81E1E" oninput="setStripColor(this.value)" class="w-5 h-5 border-0 p-0 bg-transparent cursor-pointer" />
+                </label>
+              </div>
+            </div>
+
+            <!-- Hindi Font Selector & Font Scale Slider -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <div>
+                <label for="select-hindi-font" class="block text-[11px] font-extrabold text-slate-700 mb-1">
+                  Hindi Font Style (हिंदी फ़ॉन्ट)
+                </label>
+                <select id="select-hindi-font" onchange="setHindiFont(this.value)" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-800 focus:border-[#0B1F44] focus:outline-none">
+                  <option value="Noto Sans Devanagari">Noto Sans Devanagari (Standard)</option>
+                  <option value="Mukta">Mukta (Clean News)</option>
+                  <option value="Hind">Hind (Bold Headline)</option>
+                  <option value="Poppins">Poppins (Modern)</option>
+                  <option value="Baloo 2">Baloo 2 (Rounded Bold)</option>
+                  <option value="Tiro Devanagari Hindi">Tiro Devanagari (Editorial Serif)</option>
+                  <option value="Yatra One">Yatra One (Display Poster)</option>
+                </select>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label for="range-font-scale" class="text-[11px] font-extrabold text-slate-700">
+                    Font Size Scale
+                  </label>
+                  <span id="font-scale-label" class="text-[11px] font-black text-[#0B1F44]">100%</span>
+                </div>
+                <input id="range-font-scale" type="range" min="85" max="120" step="1" value="100" oninput="setFontScale(this.value)" class="w-full accent-[#C81E1E] cursor-pointer mt-1.5" />
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT-SIDE OFFICIAL NOTICE / CIRCULAR IMAGE UPLOAD -->
+          <div class="bg-blue-50/60 rounded-xl border border-blue-200 p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black uppercase tracking-wider text-[#0B1F44]">
+                📎 दाईं ओर आधिकारिक नोटिस लगाएं (Right-Side Notice)
+              </span>
+              <span class="text-[10px] font-bold bg-white text-slate-600 border border-slate-200 px-2 py-0.5 rounded">
+                Optional
+              </span>
+            </div>
+
+            <input id="notice-file-input" type="file" accept="image/png,image/jpeg,image/webp" onchange="handleNoticeImageUpload(event)" class="hidden" />
+
+            <!-- Upload Dropzone when empty -->
+            <div id="notice-upload-empty">
+              <button type="button" onclick="document.getElementById('notice-file-input').click()" class="w-full border-2 border-dashed border-blue-300 hover:border-[#0B1F44] bg-white hover:bg-blue-50/40 rounded-xl py-3 px-4 text-xs font-extrabold text-[#0B1F44] flex items-center justify-center gap-2 transition">
+                <span>🖼️ आधिकारिक नोटिस / परिपत्र इमेज अपलोड करें (Upload Notice)</span>
+              </button>
+            </div>
+
+            <!-- Notice Preview + Width Slider + Remove when uploaded -->
+            <div id="notice-upload-active" class="hidden space-y-2.5">
+              <div class="flex items-center gap-3 bg-white p-2.5 rounded-xl border border-blue-200">
+                <img id="notice-editor-thumb" src="" alt="Notice Preview" class="w-14 h-16 object-contain rounded border border-slate-200 bg-slate-50 shrink-0" />
+                <div class="flex-1 min-w-0">
+                  <p id="notice-file-name" class="text-xs font-extrabold text-slate-900 truncate">notice.jpg</p>
+                  <p class="text-[10px] text-emerald-700 font-bold">✓ दाईं ओर (Right Side) सक्रिय</p>
+                  <div class="flex items-center gap-2 mt-1.5">
+                    <button type="button" onclick="document.getElementById('notice-file-input').click()" class="text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 px-2.5 py-1 rounded">
+                      Change
+                    </button>
+                    <button type="button" onclick="removeNoticeImage()" class="text-[11px] font-bold bg-red-50 hover:bg-red-100 text-[#C81E1E] px-2.5 py-1 rounded">
+                      ✕ Remove Notice
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Notice Width Slider -->
+              <div>
+                <div class="flex items-center justify-between text-[11px] font-extrabold text-slate-700 mb-1">
+                  <span>Notice Width (नोटिस की चौड़ाई)</span>
+                  <span id="notice-width-label" class="text-[#0B1F44]">38%</span>
+                </div>
+                <input id="range-notice-width" type="range" min="28" max="48" step="1" value="38" oninput="setNoticeWidth(this.value)" class="w-full accent-[#0B1F44] cursor-pointer" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 1. News Headline -->
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="input-headline" class="text-xs font-extrabold uppercase tracking-wider text-[#0B1F44]">
+                1. News Headline (मुख्य समाचार शीर्षक) *
+              </label>
+              <span id="headline-char-count" class="text-[11px] font-semibold text-slate-400">0 chars</span>
+            </div>
+            <textarea id="input-headline" rows="3" oninput="handleFormChange()" placeholder="यहाँ मुख्य हिंदी समाचार शीर्षक लिखें..." class="font-hindi w-full rounded-xl border border-slate-300 focus:border-[#C81E1E] focus:outline-none p-3 text-sm font-bold text-slate-900 leading-relaxed"></textarea>
+          </div>
+
+          <!-- 6. News Date & 7. Source Website -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="input-date" class="block text-xs font-extrabold uppercase tracking-wider text-[#0B1F44] mb-1">
+                6. News Date *
+              </label>
+              <input id="input-date" type="date" onchange="handleFormChange()" class="w-full rounded-xl border border-slate-300 focus:border-[#0B1F44] focus:outline-none p-2.5 text-sm font-bold text-slate-800" />
+              <span id="formatted-date-hint" class="text-[10px] text-slate-500 mt-1 block">DATE: --</span>
+            </div>
+            <div>
+              <label for="input-source" class="block text-xs font-extrabold uppercase tracking-wider text-[#0B1F44] mb-1">
+                7. Source Website (Optional)
+              </label>
+              <input id="input-source" type="text" oninput="handleFormChange()" placeholder="e.g. education.bih.nic.in" class="w-full rounded-xl border border-slate-300 focus:border-[#0B1F44] focus:outline-none p-2.5 text-sm font-semibold text-slate-800" />
+            </div>
+          </div>
+
+          <!-- 2, 3, 4, 5. Dynamic Bullet Points -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-extrabold uppercase tracking-wider text-[#0B1F44]">
+                मुख्य समाचार बिंदु / Bullet Points (<span id="bullet-count-label">3</span>)
+              </label>
+              <button type="button" onclick="addBulletPoint()" class="bg-[#0B1F44] hover:bg-slate-800 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">
+                + Add Bullet
+              </button>
+            </div>
+            <div id="bullets-editor-list" class="space-y-2.5 max-h-[320px] overflow-y-auto pr-1">
+              <!-- Bullet inputs dynamically rendered here -->
+            </div>
+          </div>
+
+          <!-- 8. Optional Footer Message -->
+          <div>
+            <label for="input-footer-msg" class="block text-xs font-extrabold uppercase tracking-wider text-[#0B1F44] mb-1">
+              8. Footer Message Override (Optional)
+            </label>
+            <input id="input-footer-msg" type="text" oninput="handleFormChange()" placeholder="Leave blank to use default official WhatsApp channel message" class="font-hindi w-full rounded-xl border border-slate-300 focus:border-[#0B1F44] focus:outline-none p-2.5 text-xs font-medium text-slate-800" />
+          </div>
+
+          <!-- Generate & Save Banner Button -->
+          <div class="pt-2 border-t border-slate-100">
+            <button type="button" onclick="saveCurrentBanner(false)" class="w-full bg-[#0B1F44] hover:bg-slate-800 text-white font-extrabold text-sm py-3 px-4 rounded-xl shadow transition">
+              💾 Generate Banner &amp; Save to History
+            </button>
+          </div>
+        </div>
+
+        <!-- RIGHT PANEL: LIVE A4 PREVIEW & EXPORT BAR (7 Columns) -->
+        <div class="xl:col-span-7 flex flex-col gap-4">
+          <!-- Preview & Export Toolbar -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="changeZoom(-0.08)" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold" title="Zoom Out">
+                ➖
+              </button>
+              <span id="zoom-percentage-label" class="text-xs font-extrabold text-slate-700 min-w-[46px] text-center">
+                60%
+              </span>
+              <button type="button" onclick="changeZoom(0.08)" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold" title="Zoom In">
+                ➕
+              </button>
+              <button type="button" onclick="fitPreviewToScreen()" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">
+                Fit
+              </button>
+              <button type="button" onclick="openFullPreviewModal()" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">
+                ⛶ Full Preview
+              </button>
+              <button type="button" onclick="refreshPreview()" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700" title="Refresh Preview">
+                🔄
+              </button>
+            </div>
+
+            <!-- Export Buttons -->
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btn-export-pdf" type="button" onclick="exportBannerPDF()" class="bg-[#C81E1E] hover:bg-red-700 text-white text-xs sm:text-sm font-extrabold px-4 py-2.5 rounded-xl shadow transition">
+                📄 Download A4 PDF
+              </button>
+              <button id="btn-export-png" type="button" onclick="exportBannerPNG()" class="bg-[#0B1F44] hover:bg-slate-800 text-white text-xs sm:text-sm font-extrabold px-4 py-2.5 rounded-xl shadow transition">
+                🖼️ Download HD PNG
+              </button>
+              <button type="button" onclick="printBanner()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-xl border border-slate-300 transition">
+                🖨️ Print
+              </button>
+            </div>
+          </div>
+
+          <!-- A4 Banner Live Canvas Viewport -->
+          <div id="preview-scroll-container" class="bg-slate-200/85 rounded-2xl border border-slate-300 p-5 overflow-auto flex justify-center items-start min-h-[680px]">
+            <div id="preview-scale-holder" style="width: 476px; height: 674px; position: relative; flex-shrink: 0;">
+              <div id="preview-transform-box" style="transform: scale(0.6); transform-origin: top left; width: 794px; height: 1123px;">
+                
+                <!-- ============================================================
+                     PERMANENT MASTER A4 NEWS BANNER TEMPLATE (794px x 1123px)
+                     ============================================================ -->
+                <div id="a4-master-banner">
+                  <!-- Top Accent Ribbon -->
+                  <div id="tpl-top-ribbon" style="height: 6px; width: 100%; background: linear-gradient(90deg, #C81E1E 0%, #F59E0B 50%, #C81E1E 100%); flex-shrink: 0;"></div>
+
+                  <!-- 1. HEADER SECTION (Customizable Navy/Theme Color) -->
+                  <div id="tpl-header-box" class="header-pattern text-white px-9 pt-5 pb-5 shrink-0 relative">
+                    <div class="flex items-center justify-between gap-4">
+                      <div class="flex-1">
+                        <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 px-3 py-0.5 rounded-full mb-1.5">
+                          <span id="tpl-header-dot" class="w-2 h-2 rounded-full bg-[#C81E1E] inline-block"></span>
+                          <span id="tpl-top-label" class="font-ui text-[11px] font-extrabold tracking-[0.22em] uppercase text-white">
+                            DAILY NEWS ANALYSIS
+                          </span>
+                        </div>
+                        <h1 id="tpl-brand-name" class="font-ui text-[38px] font-black tracking-tight leading-none text-white">
+                          RGA DIGITAL SEVA
+                        </h1>
+                        <p id="tpl-tagline" class="font-ui mt-1.5 text-[11.5px] font-bold tracking-[0.14em] uppercase text-amber-300">
+                          FOR EDUCATORS, BY EDUCATORS, FOR A BETTER TOMORROW.
+                        </p>
+                      </div>
+
+                      <!-- Official Desk Emblem -->
+                      <div class="shrink-0">
+                        <div id="tpl-emblem-box" style="background: linear-gradient(135deg, #C81E1E, #991B1B);" class="w-16 h-16 rounded-2xl border-2 border-white/30 shadow-lg flex flex-col items-center justify-center text-center p-1">
+                          <span id="tpl-emblem-l1" class="font-ui text-[18px] font-black tracking-tighter leading-none text-white">RGA</span>
+                          <span id="tpl-emblem-l2" class="font-ui text-[8px] font-bold tracking-widest uppercase text-white/90 mt-0.5">DIGITAL</span>
+                          <div class="w-8 h-[1.5px] bg-amber-300 my-0.5"></div>
+                          <span id="tpl-emblem-l3" class="font-ui text-[7.5px] font-extrabold tracking-wider uppercase text-amber-200">NEWS DESK</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 2. HEADLINE STRIP (Customizable Strip Color) -->
+                  <div id="tpl-headline-strip" style="background-color: #C81E1E;" class="w-full text-white px-9 py-4 shrink-0 shadow-md border-y border-black/15">
+                    <div class="flex items-start gap-3">
+                      <span id="tpl-breaking-badge" style="background-color: #0B1F44;" class="font-ui mt-1 shrink-0 text-white text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded shadow-sm">
+                        BREAKING
+                      </span>
+                      <h2 id="tpl-headline-text" class="font-hindi font-bold text-white tracking-normal break-words" style="font-size: 24px; line-height: 1.32;">
+                        आज की मुख्य खबर यहाँ प्रदर्शित होगी
+                      </h2>
+                    </div>
+                  </div>
+
+                  <!-- 3. DATE & SOURCE ROW (Right-Aligned DATE: DD MONTH YYYY) -->
+                  <div class="px-9 pt-3 pb-2 flex items-center justify-between gap-4 shrink-0">
+                    <div id="tpl-source-badge-container">
+                      <span class="font-ui text-[11px] font-bold tracking-wider uppercase text-slate-500">
+                        OFFICIAL EDUCATION &amp; PUBLIC BULLETIN
+                      </span>
+                    </div>
+                    <div id="tpl-date-text" style="background-color: #0B1F44;" class="font-ui text-right text-white text-[12px] font-extrabold tracking-[0.08em] px-3.5 py-1 rounded-md">
+                      DATE: 09 DECEMBER 2026
+                    </div>
+                  </div>
+
+                  <!-- 4. MAIN NEWS CARD (White Rounded Card + Split Notice & Hindi Bullets) -->
+                  <div class="flex-1 px-8 py-2 flex flex-col min-h-0">
+                    <div class="relative flex-1 bg-white rounded-2xl border border-slate-200/90 shadow-sm px-7 pt-5 pb-5 flex flex-col min-h-0 overflow-hidden">
+
+                      <!-- Section Title & Verified Report Badge -->
+                      <div class="relative z-10 flex items-center justify-between gap-2 pb-3 shrink-0">
+                        <div class="flex items-center gap-2.5">
+                          <span id="tpl-section-bar" style="background-color: #C81E1E;" class="w-2.5 h-6 rounded-sm inline-block"></span>
+                          <h3 id="tpl-section-heading" style="color: #0B1F44;" class="font-hindi text-[17px] font-extrabold tracking-tight">
+                            <span id="tpl-section-hindi">मुख्य समाचार बिंदु</span>
+                            <span id="tpl-section-slash" style="color: #C81E1E;" class="font-ui font-black mx-1">//</span>
+                            <span id="tpl-section-en" class="font-ui text-[14px] font-extrabold tracking-wider uppercase text-slate-700">
+                              TOP NEWS BULLETIN
+                            </span>
+                          </h3>
+                        </div>
+                        <div class="font-ui inline-flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 text-emerald-800 px-3 py-1 rounded-full text-[10.5px] font-extrabold tracking-wider uppercase shrink-0">
+                          <span class="w-2 h-2 rounded-full bg-emerald-600 inline-block"></span>
+                          <span id="tpl-verified-text">VERIFIED REPORT</span>
+                        </div>
+                      </div>
+
+                      <!-- Thin Horizontal Divider -->
+                      <div class="relative z-10 h-[1.5px] w-full bg-gradient-to-r from-[#0B1F44] via-slate-300 to-transparent mb-4 shrink-0"></div>
+
+                      <!-- Main Content Split Container: Left = Bullets, Right = Optional Official Notice -->
+                      <div id="tpl-bullets-viewport" class="relative z-10 flex-1 min-h-0 overflow-hidden flex items-stretch gap-4">
+                        <!-- Left Side: Hindi Bullet Points List -->
+                        <div id="tpl-bullets-list" class="flex-1 min-w-0 flex flex-col" style="gap: 14px;">
+                          <!-- Bullets injected dynamically -->
+                        </div>
+
+                        <!-- Right Side: Optional Official Notice / Circular Frame -->
+                        <div id="tpl-notice-right-panel" style="width: 38%;" class="hidden shrink-0 flex flex-col bg-slate-50 border-2 border-slate-300 rounded-xl p-2 shadow-xs overflow-hidden">
+                          <div id="tpl-notice-header-tag" style="background-color: #0B1F44;" class="text-white text-[9.5px] font-extrabold uppercase tracking-wider text-center py-1 px-2 rounded-md mb-1.5 shrink-0">
+                            OFFICIAL NOTICE // आधिकारिक सूचना
+                          </div>
+                          <div class="flex-1 min-h-0 bg-white rounded-lg border border-slate-200 flex items-center justify-center p-1 overflow-hidden">
+                            <img id="tpl-notice-img" src="" alt="Official Notice" class="w-full h-full object-contain" />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 5. FOOTER SECTION (Join Channel + Green WhatsApp Strip + Original QR Code) -->
+                  <div class="px-8 pt-2 pb-6 shrink-0">
+                    <div id="tpl-footer-box" style="background-color: #0B1F44;" class="rounded-2xl p-4 text-white flex items-center justify-between gap-5 shadow-lg border border-black/20">
+                      <!-- Left Side: Channel Branding & WhatsApp Green Strip -->
+                      <div class="flex-1 flex flex-col justify-between gap-2.5">
+                        <div>
+                          <div class="flex items-center gap-2">
+                            <span id="tpl-footer-join" class="font-ui text-[11px] font-extrabold tracking-[0.18em] uppercase text-amber-300">
+                              JOIN OUR OFFICIAL CHANNEL
+                            </span>
+                            <span class="h-[1px] flex-1 bg-white/15"></span>
+                          </div>
+                          <div id="tpl-footer-brand" class="font-ui text-[22px] font-black tracking-tight text-white leading-tight mt-0.5">
+                            RGA DIGITAL SEVA
+                          </div>
+                        </div>
+
+                        <!-- Green WhatsApp-Style Information Strip -->
+                        <div style="background: linear-gradient(90deg, #128C7E 0%, #075E54 100%);" class="border border-emerald-400/30 rounded-xl px-4 py-2.5 flex items-center gap-3 shadow-inner">
+                          <div class="w-9 h-9 rounded-full bg-[#25D366] text-white flex items-center justify-center shrink-0 shadow">
+                            <svg viewBox="0 0 24 24" class="w-5 h-5 fill-current">
+                              <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.477 1.332 4.992L2 22l5.184-1.359a9.927 9.927 0 004.847 1.258h.004c5.515 0 9.969-4.454 9.969-9.969A9.934 9.934 0 0019.08 4.92 9.914 9.914 0 0012.031 2zm5.816 14.273c-.246.692-1.434 1.324-1.992 1.406-.512.076-1.158.108-1.871-.118-.434-.138-.988-.322-1.701-.63-2.992-1.292-4.946-4.305-5.095-4.504-.149-.199-1.217-1.619-1.217-3.088 0-1.469.77-2.191 1.043-2.49.273-.299.596-.373.795-.373.199 0 .398.002.572.01.184.009.43-.07.673.513.248.598.844 2.066.918 2.216.075.149.124.323.025.522-.099.199-.149.323-.298.498-.149.174-.313.389-.447.522-.149.149-.304.311-.131.61.174.299.772 1.273 1.658 2.063 1.14 1.016 2.101 1.331 2.4 1.48.298.149.472.124.646-.075.174-.199.745-.87.944-1.169.199-.299.398-.249.671-.149.273.099 1.739.82 2.037.969.298.149.497.224.571.348.075.125.075.722-.171 1.414z" />
+                            </svg>
+                          </div>
+                          <div class="flex-1 min-w-0">
+                            <div id="tpl-channel-name" class="font-ui text-[10px] font-extrabold uppercase tracking-wider text-emerald-200">
+                              RGA DIGITAL SEVA OFFICIAL
+                            </div>
+                            <p id="tpl-footer-msg" class="font-hindi text-[12.5px] font-semibold text-white leading-snug">
+                              शिक्षा, शिक्षक नियुक्ति एवं महत्वपूर्ण सरकारी अपडेट्स के लिए हमारे आधिकारिक व्हाट्सएप चैनल से जुड़ें।
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Right Side: EXACT ORIGINAL WHATSAPP QR CODE (Never Regenerated or Cropped) -->
+                      <div class="shrink-0 flex flex-col items-center">
+                        <div class="w-[106px] h-[106px] bg-white rounded-xl p-1.5 shadow-md border-2 border-emerald-400 flex items-center justify-center overflow-hidden">
+                          <img id="tpl-qr-img" src="" alt="Official WhatsApp QR Code" class="hidden w-full h-full object-contain" />
+                          <div id="tpl-qr-missing-box" class="w-full h-full border-2 border-dashed border-red-400 rounded-lg bg-red-50 flex flex-col items-center justify-center text-center p-1">
+                            <span class="text-[9px] font-black text-red-700 leading-tight uppercase">ORIGINAL QR MISSING</span>
+                            <span class="text-[8px] font-semibold text-red-600 mt-0.5 leading-tight">Upload in QR Manager</span>
+                          </div>
+                        </div>
+                        <span id="tpl-scan-label" class="font-ui mt-1.5 text-[10px] font-black tracking-[0.16em] uppercase text-emerald-300 bg-white/10 px-2.5 py-0.5 rounded-full">
+                          SCAN CHANNEL
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Diagonal Transparent Top Overlay Watermark Across Entire Poster -->
+                  <div class="watermark-layer" aria-hidden="true">
+                    <div class="watermark-text">
+                      <span id="tpl-watermark-main">RGA DIGITAL SEVA</span>
+                      <div id="tpl-watermark-sub" style="font-size: 22px; letter-spacing: 0.28em; margin-top: 4px;">
+                        DAILY NEWS ANALYSIS
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- END PERMANENT MASTER A4 NEWS BANNER TEMPLATE -->
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 3: CRITICAL QR ASSET MANAGER
+         ==================================================================== -->
+    <section id="view-qr-manager" class="view-section hidden">
+      <div class="max-w-4xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-slate-100">
+          <div>
+            <span class="text-[11px] font-black uppercase tracking-widest text-[#C81E1E]">
+              PERMANENT BRAND ASSET PROTECTION
+            </span>
+            <h2 class="text-2xl font-black text-[#0B1F44] mt-1">
+              Original WhatsApp QR Code Manager
+            </h2>
+            <p class="text-sm text-slate-600 mt-1 max-w-2xl">
+              अपना असली WhatsApp Channel QR Code एक बार अपलोड करें। यह स्थायी रूप से सेव रहेगा और हर बैनर के दाईं ओर नीचे बिना किसी क्रॉप या बदलाव के दिखाई देगा।
+            </p>
+          </div>
+          <span id="qr-mgr-status-pill" class="bg-red-100 text-red-900 text-xs font-extrabold px-3.5 py-1.5 rounded-full">
+            ⚠️ QR MISSING
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+          <div class="bg-slate-50 rounded-2xl border-2 border-dashed border-slate-300 p-6 flex flex-col items-center justify-center min-h-[280px]">
+            <div id="qr-mgr-preview-wrap" class="hidden flex-col items-center">
+              <div class="w-56 h-56 bg-white rounded-2xl p-3 shadow-md border border-slate-200 flex items-center justify-center">
+                <img id="qr-mgr-preview-img" src="" alt="Original QR Code" class="w-full h-full object-contain" />
+              </div>
+              <span class="mt-3 text-xs font-black tracking-widest uppercase text-[#0B1F44] bg-slate-200 px-3 py-1 rounded-full">
+                SCAN CHANNEL (EXACT ORIGINAL)
+              </span>
+            </div>
+
+            <div id="qr-mgr-empty-wrap" class="text-center space-y-3 py-6">
+              <div class="w-16 h-16 rounded-2xl bg-red-100 text-[#C81E1E] mx-auto flex items-center justify-center text-3xl">
+                📱
+              </div>
+              <h3 class="font-black text-slate-900">No Original QR Uploaded Yet</h3>
+              <p class="text-xs text-slate-500 max-w-xs mx-auto">
+                Upload your authentic RGA Digital Seva WhatsApp QR image to enable A4 PDF and HD PNG downloads.
+              </p>
+            </div>
+          </div>
+
+          <div class="space-y-5">
+            <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-4 space-y-2 text-xs text-slate-700">
+              <h4 class="font-black text-[#0B1F44] uppercase tracking-wider">Strict QR Integrity Guarantees</h4>
+              <ul class="space-y-1.5">
+                <li>✓ Exact original file preserved pixel-for-pixel</li>
+                <li>✓ Original aspect ratio maintained (never cropped)</li>
+                <li>✓ Never replaced by generated or dummy QR codes</li>
+                <li>✓ Protected by explicit Admin Unlock switch</li>
+              </ul>
+            </div>
+
+            <div id="qr-mgr-meta-box" class="hidden bg-slate-50 rounded-xl border border-slate-200 p-4 text-xs space-y-1.5">
+              <div class="flex justify-between">
+                <span class="text-slate-500">File Name:</span>
+                <span id="qr-meta-name" class="font-bold text-slate-900">--</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-500">Original Resolution:</span>
+                <span id="qr-meta-dims" class="font-bold text-slate-900">--</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-500">Saved Date:</span>
+                <span id="qr-meta-date" class="font-bold text-slate-900">--</span>
+              </div>
+            </div>
+
+            <input id="qr-file-input" type="file" accept="image/png,image/jpeg,image/webp" onchange="handleQRUpload(event)" class="hidden" />
+
+            <button id="btn-qr-initial-upload" type="button" onclick="document.getElementById('qr-file-input').click()" class="w-full bg-[#C81E1E] hover:bg-red-700 text-white font-extrabold text-sm py-3.5 px-5 rounded-xl shadow-md transition">
+              ⬆️ Upload Original WhatsApp QR Image
+            </button>
+
+            <div id="qr-admin-replace-box" class="hidden space-y-3 pt-2 border-t border-slate-200">
+              <label class="flex items-center gap-2.5 cursor-pointer select-none text-xs font-bold text-slate-700">
+                <input id="chk-qr-unlock" type="checkbox" onchange="toggleQRUnlock()" class="w-4 h-4 rounded" />
+                <span>Admin Action: Unlock permanent QR slot for replacement</span>
+              </label>
+              <button id="btn-qr-replace" type="button" disabled onclick="document.getElementById('qr-file-input').click()" class="w-full bg-[#0B1F44] hover:bg-slate-800 disabled:bg-slate-200 disabled:text-slate-400 text-white font-extrabold text-sm py-3 px-4 rounded-xl transition">
+                🔒 Replace Original QR Code
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 4: BANNER HISTORY & JSON BACKUP / RESTORE
+         ==================================================================== -->
+    <section id="view-history" class="view-section hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-black text-[#0B1F44]">Saved News Banners (<span id="hist-total-label">0</span>)</h2>
+          <p class="text-xs text-slate-500">
+            Stored locally in IndexedDB. Export a JSON backup anytime to safeguard your QR code &amp; projects.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <input id="backup-file-input" type="file" accept="application/json" onchange="importBackupJSON(event)" class="hidden" />
+          <button type="button" onclick="document.getElementById('backup-file-input').click()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold px-4 py-2.5 rounded-xl border border-slate-300 transition">
+            📥 Import Backup JSON
+          </button>
+          <button type="button" onclick="exportBackupJSON()" class="bg-[#0B1F44] hover:bg-slate-800 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl transition">
+            📤 Export Backup JSON
+          </button>
+        </div>
+      </div>
+
+      <div id="history-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- History cards populated dynamically -->
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 5: FULL MASTER TEXT & BRAND MANAGER (EVERY WORD EDITABLE!)
+         ==================================================================== -->
+    <section id="view-settings" class="view-section hidden">
+      <div class="max-w-4xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-slate-100">
+          <div>
+            <span class="text-[11px] font-black uppercase tracking-widest text-[#C81E1E]">
+              COMPLETE MASTER TEMPLATE TEXT MANAGER
+            </span>
+            <h2 class="text-2xl font-black text-[#0B1F44] mt-1">All-in-One Brand &amp; Poster Text Manager</h2>
+            <p class="text-xs text-slate-500 mt-1">
+              यहाँ से आप बैनर का <strong>हर एक शब्द (Header, Emblem, Breaking Badge, Section Heading, Notice Label, Watermark, Footer &amp; QR Label)</strong> अपनी इच्छा अनुसार बदल सकते हैं।
+            </p>
+          </div>
+          <button type="button" onclick="resetAllBrandSettingsToDefault()" class="bg-red-50 hover:bg-red-100 text-[#C81E1E] text-xs font-extrabold px-4 py-2 rounded-xl border border-red-200 transition">
+            🔄 Reset All Words to Default
+          </button>
+        </div>
+
+        <form oninput="liveUpdateBrandSettings()" onsubmit="saveBrandSettingsForm(event)" class="space-y-6">
+          <!-- 1. HEADER & EMBLEM WORDS -->
+          <div class="bg-slate-50 rounded-2xl border border-slate-200 p-5 space-y-4">
+            <div class="text-xs font-black uppercase tracking-wider text-[#0B1F44]">
+              1. Header &amp; Right Emblem Words (हैडर के सभी शब्द)
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="set-brand-name" class="block text-xs font-bold text-slate-700 mb-1">Main Brand Title (Header &amp; Footer)</label>
+                <input id="set-brand-name" type="text" class="w-full rounded-xl border border-slate-300 bg-white focus:border-[#0B1F44] focus:outline-none p-2.5 text-sm font-black text-slate-900" />
+              </div>
+              <div>
+                <label for="set-top-label" class="block text-xs font-bold text-slate-700 mb-1">Top Small Pill Label</label>
+                <input id="set-top-label" type="text" class="w-full rounded-xl border border-slate-300 bg-white focus:border-[#0B1F44] focus:outline-none p-2.5 text-sm font-bold text-slate-900" />
+              </div>
+            </div>
+            <div>
+              <label for="set-tagline" class="block text-xs font-bold text-slate-700 mb-1">Header Tagline (Below Brand Title)</label>
+              <input id="set-tagline" type="text" class="w-full rounded-xl border border-slate-300 bg-white focus:border-[#0B1F44] focus:outline-none p-2.5 text-xs font-bold text-slate-900" />
+            </div>
+            <div class="grid grid-cols-3 gap-3">
+              <div>
+                <label for="set-emblem-l1" class="block text-[11px] font-bold text-slate-700 mb-1">Emblem Line 1</label>
+                <input id="set-emblem-l1" type="text" class="w-full rounded-xl border border-slate-300 bg-white focus:border-[#0B1F44] focus:outline-none p-2 text-xs font-black text-slate-900" />
+              </div>
+              <div>
+                <label for="set-emblem-l2" class="block text-[11px] font-bold text-slate-700 mb-1">Emblem Line 2</label>
+                <input id="set-emblem-l2" type="text" class="w-full rounded-xl border border-slate-300 bg-white focus:border-[#0B1F44] focus:outline-none p-2 text-xs font-bold text-slate-900" />
+              </div>
+              <div>
+                <label for="set-emblem-l3" class="block text-[11px] font-bold text-slate-700 mb-1">Emblem Line 3</label>
+                <input id="set-emblem-l3" type="text" class="w-full rounded-xl border border-slate-300 bg-white focus:border-[#0B1F44] focus:outline-none p-2 text-xs font-bold text-slate-900" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. HEADLINE STRIP, DATE BAR & MAIN CARD WORDS -->
+          <div class="bg-slate-50 rounded-2xl border border-slate-200 p-5 space-y-4">
+            <div class="text-xs font-black uppercase tracking-wider text-[#0B1F44]">
+              2. Strip, Date Bar &amp; News Card Labels (पट्टी और मुख्य कार्ड के शब्द)
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label for="set-breaking-label" class="block text-xs font-bold text-slate-700 mb-1">Headline Strip Badge</label>
+                <input id="set-breaking-label" type="text" class="w-full rounded-xl border border-slate-300 bg-white focus:border-[#0B1F44] focus:outline-none p-2.5 text-xs font-black text-slate-900" />
+              </div>
+              <div>
+                <label for="set-date-prefix" class="block text-xs font-bold text-slate-700 mb-1">Date Prefix Word</label>
+                <input id="set-date-prefix" type="text" class="w-full rounded-xl border border-slate-300 bg-white focus:border-[#0B1F44] focus:outline-none p-2.5 text-xs font-bold text-slate-900" />
+              </div>
+              <div>
+                <label for="set-verified-label" class="block text-xs font-bold text-slate-700 mb-1">Right Verified Badge</label>
+                <input id="set-verified-label" type="text" class="w-full rounded-xl border border-slate-300 bg-white focus:border-[#0B1F44] focus:outline-none p-2.5 text-xs font-bold text-slate-900" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="set-default-source-text" class="block text-xs font-bold text-slate-700 mb-1">Left Sub-header Text (When Source is Blank)</label>
+                <input id="set-default-source-text" type="text" class="w-full rounded-xl border border-slate-300 bg-white focus:border-[#0B1F44] focus:outline-none p-2.5 text-xs font-bold text-slate-900" />
+              </div>
+              <div>
+                <label for="set-notice-header-label" class="block text-xs font-bold text-slate-700 mb-1">Right Notice Box Header Text</label>
+                <input id="set-notice-header-label" type="text" class="font-hindi w-full rounded-xl border border-slate-300 bg-white focus:border-[#0B1F44] focus:outline-none p-2.5 text-xs font-bold text-slate-900" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="set-section-hindi" class="block text-xs font-bold text-slate-700 mb-1">Section Title (Hindi Part)</label>
+                <input id="set-section-hindi" type="text" class="font-hindi w-full rounded-xl border border-slate-300 bg-white focus:border-[#0B1F44] focus:outline-none p-2.5 text-sm font-bold text-slate-900" />
+              </div>
+              <div>
+                <label for="set-section-en" class="block text-xs font-bold text-slate-700 mb-1">Section Title (English Part)</label>
+                <input id="set-section-en" type="text" class="w-full rounded-xl border border-slate-300 bg-white focus:border-[#0B1F44] focus:outline-none p-2.5 text-sm font-bold text-slate-900" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. WATERMARK & FOOTER WORDS -->
+          <div class="bg-slate-50 rounded-2xl border border-slate-200 p-5 space-y-4">
+            <div class="text-xs font-black uppercase tracking-wider text-[#0B1F44]">
+              3. Top Overlay Watermark &amp; Footer Words (वॉटरमार्क और फ़ूटर के शब्द)
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label for="set-watermark-text" class="block text-xs font-bold text-slate-700 mb-1">Watermark Main Text</label>
+                <input id="set-watermark-text" type="text" class="w-full rounded-xl border border-slate-300 bg-white focus:border-[#0B1F44] focus:outline-none p-2.5 text-sm font-bold text-slate-900" />
+              </div>
+              <div>
+                <label for="set-watermark-sub" class="block text-xs font-bold text-slate-700 mb-1">Watermark Sub Text</label>
+                <input id="set-watermark-sub" type="text" class="w-full rounded-xl border border-slate-300 bg-white focus:border-[#0B1F44] focus:outline-none p-2.5 text-sm font-bold text-slate-900" />
+              </div>
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label for="set-watermark-opacity" class="text-xs font-bold text-slate-700">Watermark Opacity</label>
+                  <span id="set-wm-opacity-val" class="text-xs font-black text-[#C81E1E]">8%</span>
+                </div>
+                <input id="set-watermark-opacity" type="range" min="3" max="20" step="1" value="8" oninput="document.getElementById('set-wm-opacity-val').textContent=this.value+'%'" class="w-full accent-[#C81E1E] mt-2" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label for="set-footer-join" class="block text-xs font-bold text-slate-700 mb-1">Footer Top Label</label>
+                <input id="set-footer-join" type="text" class="w-full rounded-xl border border-slate-300 bg-white focus:border-[#0B1F44] focus:outline-none p-2.5 text-xs font-bold text-slate-900" />
+              </div>
+              <div>
+                <label for="set-channel-name" class="block text-xs font-bold text-slate-700 mb-1">WhatsApp Strip Title</label>
+                <input id="set-channel-name" type="text" class="w-full rounded-xl border border-slate-300 bg-white focus:border-[#0B1F44] focus:outline-none p-2.5 text-xs font-bold text-slate-900" />
+              </div>
+              <div>
+                <label for="set-scan-label" class="block text-xs font-bold text-slate-700 mb-1">QR Code Bottom Label</label>
+                <input id="set-scan-label" type="text" class="w-full rounded-xl border border-slate-300 bg-white focus:border-[#0B1F44] focus:outline-none p-2.5 text-xs font-bold text-slate-900" />
+              </div>
+            </div>
+
+            <div>
+              <label for="set-footer-msg" class="block text-xs font-bold text-slate-700 mb-1">Default Footer Message (Hindi / English)</label>
+              <textarea id="set-footer-msg" rows="2" class="font-hindi w-full rounded-xl border border-slate-300 bg-white focus:border-[#0B1F44] focus:outline-none p-2.5 text-sm font-medium text-slate-900"></textarea>
+            </div>
+          </div>
+
+          <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+            <button type="button" onclick="switchTab('qr-manager')" class="text-xs font-extrabold text-[#0B1F44] hover:underline">
+              📱 Manage Original WhatsApp QR Image →
+            </button>
+            <button type="submit" class="bg-[#0B1F44] hover:bg-slate-800 text-white font-extrabold text-sm px-7 py-3.5 rounded-xl shadow-lg transition">
+              💾 Save All Words &amp; Apply to Banner
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================================
+       FULL-SCREEN A4 PREVIEW MODAL
+       ====================================================================== -->
+  <div id="full-preview-modal" class="hidden fixed inset-0 z-50 bg-slate-950/90 flex flex-col">
+    <div class="bg-[#0B1F44] text-white px-5 py-3 flex items-center justify-between border-b border-white/10">
+      <span class="font-black text-xs sm:text-sm tracking-wide">FULL A4 PORTRAIT INSPECTION (210 × 297 mm)</span>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="exportBannerPDF()" class="bg-[#C81E1E] hover:bg-red-700 text-white text-xs font-extrabold px-3.5 py-2 rounded-lg">
+          📄 Download A4 PDF
+        </button>
+        <button type="button" onclick="exportBannerPNG()" class="bg-white text-[#0B1F44] hover:bg-slate-100 text-xs font-extrabold px-3.5 py-2 rounded-lg">
+          🖼️ Download HD PNG
+        </button>
+        <button type="button" onclick="closeFullPreviewModal()" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white font-black text-sm">
+          ✕
+        </button>
+      </div>
+    </div>
+    <div id="full-preview-body" class="flex-1 overflow-auto p-6 flex justify-center items-start">
+      <!-- Cloned crisp A4 preview rendered here -->
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       TOAST NOTIFICATION CONTAINER
+       ====================================================================== -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ======================================================================
+       APPLICATION JAVASCRIPT ENGINE
+       ====================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // ======================================================================
+      // 1. CONSTANTS & DEFAULT STATE
+      // ======================================================================
+      const DB_NAME = 'RgaDigitalSevaStudioV3';
+      const DB_VERSION = 1;
+      const A4_W = 794;
+      const A4_H = 1123;
+
+      const DEFAULT_SETTINGS = {
+        brandName: 'RGA DIGITAL SEVA',
+        topLabel: 'DAILY NEWS ANALYSIS',
+        tagline: 'FOR EDUCATORS, BY EDUCATORS, FOR A BETTER TOMORROW.',
+        emblemLine1: 'RGA',
+        emblemLine2: 'DIGITAL',
+        emblemLine3: 'NEWS DESK',
+        breakingLabel: 'BREAKING',
+        datePrefix: 'DATE:',
+        defaultSourceText: 'OFFICIAL EDUCATION & PUBLIC BULLETIN',
+        sectionHindi: 'मुख्य समाचार बिंदु',
+        sectionEn: 'TOP NEWS BULLETIN',
+        verifiedLabel: 'VERIFIED REPORT',
+        noticeHeaderLabel: 'OFFICIAL NOTICE // आधिकारिक सूचना',
+        watermarkText: 'RGA DIGITAL SEVA',
+        watermarkSub: 'DAILY NEWS ANALYSIS',
+        watermarkOpacity: 8,
+        footerJoinText: 'JOIN OUR OFFICIAL CHANNEL',
+        officialChannelName: 'RGA DIGITAL SEVA OFFICIAL',
+        defaultFooterMessage: 'शिक्षा, शिक्षक नियुक्ति एवं महत्वपूर्ण सरकारी अपडेट्स के लिए हमारे आधिकारिक व्हाट्सएप चैनल से जुड़ें।',
+        scanChannelLabel: 'SCAN CHANNEL'
+      };
+
+      const DEFAULT_THEME = {
+        headerColor: '#0B1F44',
+        stripColor: '#C81E1E',
+        hindiFont: 'Noto Sans Devanagari',
+        fontScale: 100
+      };
+
+      const FONT_STACK_MAP = {
+        'Noto Sans Devanagari': '"Noto Sans Devanagari", "Mukta", "Hind", sans-serif',
+        'Mukta': '"Mukta", "Noto Sans Devanagari", sans-serif',
+        'Hind': '"Hind", "Noto Sans Devanagari", sans-serif',
+        'Poppins': '"Poppins", "Noto Sans Devanagari", sans-serif',
+        'Baloo 2': '"Baloo 2", "Noto Sans Devanagari", sans-serif',
+        'Tiro Devanagari Hindi': '"Tiro Devanagari Hindi", "Noto Sans Devanagari", serif',
+        'Yatra One': '"Yatra One", "Noto Sans Devanagari", sans-serif'
+      };
+
+      const SAMPLE_PRESETS = [
+        {
+          headline: 'बिहार शिक्षा विभाग का बड़ा फैसला: राज्य के सभी सरकारी विद्यालयों में डिजिटल उपस्थिति और नई शिक्षक नियुक्ति प्रक्रिया पर जारी हुए अहम दिशा-निर्देश',
+          sourceWebsite: 'education.bih.nic.in',
+          bullets: [
+            'राज्य के सभी प्राथमिक, माध्यमिक एवं उच्च माध्यमिक विद्यालयों में शिक्षकों और छात्रों की दैनिक उपस्थिति अब ई-शिक्षाकोष पोर्टल के माध्यम से अनिवार्य रूप से दर्ज की जाएगी।',
+            'आगामी चरण की शिक्षक भर्ती परीक्षा के लिए रिक्तियों का जिलावार रोस्टर क्लियरेंस कार्य अंतिम चरण में है, जिसे शीघ्र ही आयोग को भेजा जाएगा।',
+            'विद्यालयों में आधारभूत संरचना, स्मार्ट क्लास और पुस्तकालय सुदृढ़ीकरण के लिए सभी प्रधानाध्यापकों को विशेष राशि आवंटित कर दी गई है।',
+            'शिक्षा विभाग ने स्पष्ट किया है कि समय पर विद्यालय नहीं पहुंचने वाले कर्मियों पर नियमानुसार अनुशासनात्मक कार्रवाई सुनिश्चित की जाएगी।'
+          ]
+        },
+        {
+          headline: 'मैट्रिक एवं इंटरमीडिएट वार्षिक परीक्षा: परीक्षार्थियों के प्रवेश पत्र और छात्रवृत्ति आवेदन की अंतिम तिथि को लेकर महत्वपूर्ण सूचना जारी',
+          sourceWebsite: 'biharboardonline.com',
+          bullets: [
+            'सभी मान्यता प्राप्त विद्यालयों के प्रधान अपने यूजर आईडी और पासवर्ड के माध्यम से परीक्षार्थियों का मूल प्रवेश पत्र डाउनलोड कर हस्ताक्षर एवं मुहर के साथ वितरित करेंगे।',
+            'प्रवेश पत्र में किसी भी प्रकार की त्रुटि पाए जाने पर निर्धारित तिथि के भीतर संबंधित जिला शिक्षा कार्यालय के माध्यम से सुधार कराया जा सकता है।',
+            'मेधावी छात्र-छात्राओं के लिए मुख्यमंत्री बालक/बालिका प्रोत्साहन योजना के अंतर्गत ऑनलाइन आवेदन प्रक्रिया भी प्रारंभ कर दी गई है।'
+          ]
+        }
+      ];
+
+      const MONTHS_EN = [
+        'JANUARY', 'FEBRUARY', 'MARCH', 'APRIL', 'MAY', 'JUNE',
+        'JULY', 'AUGUST', 'SEPTEMBER', 'OCTOBER', 'NOVEMBER', 'DECEMBER'
+      ];
+
+      // Application Runtime State
+      let state = {
+        activeTab: 'dashboard',
+        editingBannerId: null,
+        headline: SAMPLE_PRESETS[0].headline,
+        bullets: SAMPLE_PRESETS[0].bullets.map((t, i) => ({ id: 'b-' + (i + 1), text: t })),
+        newsDate: getTodayISO(),
+        sourceWebsite: SAMPLE_PRESETS[0].sourceWebsite,
+        footerMessageOverride: '',
+        noticeAsset: null,
+        noticeWidthPct: 38,
+        theme: Object.assign({}, DEFAULT_THEME),
+        zoom: 0.6,
+        qrAsset: null,
+        settings: Object.assign({}, DEFAULT_SETTINGS),
+        banners: [],
+        downloads: []
+      };
+
+      // ======================================================================
+      // 2. DUAL PERSISTENCE LAYER (IndexedDB + localStorage Fallback)
+      // ======================================================================
+      let idbInstance = null;
+
+      function openDatabase() {
+        return new Promise((resolve) => {
+          if (!window.indexedDB) {
+            resolve(null);
+            return;
+          }
+          try {
+            const req = indexedDB.open(DB_NAME, DB_VERSION);
+            req.onupgradeneeded = function (e) {
+              const db = e.target.result;
+              if (!db.objectStoreNames.contains('kv')) {
+                db.createObjectStore('kv', { keyPath: 'key' });
+              }
+            };
+            req.onsuccess = function () {
+              idbInstance = req.result;
+              resolve(idbInstance);
+            };
+            req.onerror = function () {
+              resolve(null);
+            };
+          } catch (err) {
+            resolve(null);
+          }
+        });
+      }
+
+      async function dbGet(key) {
+        try {
+          if (idbInstance) {
+            return await new Promise((resolve) => {
+              const tx = idbInstance.transaction('kv', 'readonly');
+              const req = tx.objectStore('kv').get(key);
+              req.onsuccess = () => resolve(req.result ? req.result.value : null);
+              req.onerror = () => resolve(null);
+            });
+          }
+        } catch (e) {}
+        try {
+          const raw = localStorage.getItem('rga_v3_' + key);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      async function dbSet(key, value) {
+        try {
+          if (idbInstance) {
+            await new Promise((resolve) => {
+              const tx = idbInstance.transaction('kv', 'readwrite');
+              tx.objectStore('kv').put({ key: key, value: value });
+              tx.oncomplete = () => resolve();
+              tx.onerror = () => resolve();
+            });
+          }
+        } catch (e) {}
+        try {
+          localStorage.setItem('rga_v3_' + key, JSON.stringify(value));
+        } catch (e) {
+          console.warn('localStorage quota warning:', e);
+        }
+      }
+
+      // ======================================================================
+      // 3. UTILITY FUNCTIONS & HINDI AUTO-FORMATTER
+      // ======================================================================
+      function getTodayISO() {
+        const d = new Date();
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const dd = String(d.getDate()).padStart(2, '0');
+        return yyyy + '-' + mm + '-' + dd;
+      }
+
+      function formatBannerDate(iso) {
+        if (!iso || iso.split('-').length !== 3) {
+          return formatBannerDate(getTodayISO());
+        }
+        const parts = iso.split('-');
+        const yyyy = parts[0];
+        const mIdx = Math.max(0, Math.min(11, parseInt(parts[1], 10) - 1));
+        const dd = parts[2].padStart(2, '0');
+        return dd + ' ' + MONTHS_EN[mIdx] + ' ' + yyyy;
+      }
+
+      function normalizeHindiText(str) {
+        if (!str) return '';
+        return str
+          .replace(/\s+/g, ' ')
+          .replace(/\s+([।,?!;:])/g, '$1')
+          .replace(/([।?!])([^\s"”’])/g, '$1 $2')
+          .trim();
+      }
+
+      function escapeHTML(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function darkenHex(hex, amount) {
+        try {
+          let col = hex.replace('#', '');
+          if (col.length === 3) {
+            col = col.split('').map((c) => c + c).join('');
+          }
+          const num = parseInt(col, 16);
+          const r = Math.max(0, Math.min(255, ((num >> 16) & 0xff) - amount));
+          const g = Math.max(0, Math.min(255, ((num >> 8) & 0xff) - amount));
+          const b = Math.max(0, Math.min(255, (num & 0xff) - amount));
+          return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+        } catch (e) {
+          return hex;
+        }
+      }
+
+      function showToast(type, title, desc) {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+        const borderMap = {
+          success: 'border-emerald-500',
+          error: 'border-red-500',
+          warning: 'border-amber-500',
+          info: 'border-blue-500'
+        };
+        const iconMap = {
+          success: '✅',
+          error: '❌',
+          warning: '⚠️',
+          info: 'ℹ️'
+        };
+        const card = document.createElement('div');
+        card.className = 'pointer-events-auto bg-white rounded-xl p-3.5 shadow-xl border-l-4 ' + (borderMap[type] || 'border-slate-500') + ' text-xs flex items-start gap-2.5';
+        card.innerHTML =
+          '<span class="text-sm shrink-0">' + (iconMap[type] || 'ℹ️') + '</span>' +
+          '<div class="flex-1 min-w-0">' +
+          '<div class="font-extrabold text-slate-900">' + escapeHTML(title) + '</div>' +
+          (desc ? '<div class="text-slate-600 mt-0.5 leading-snug">' + escapeHTML(desc) + '</div>' : '') +
+          '</div>';
+        container.appendChild(card);
+        setTimeout(() => {
+          if (card.parentNode) card.parentNode.removeChild(card);
+        }, 4200);
+      }
+
+      // ======================================================================
+      // 4. NAVIGATION & VIEW SWITCHING
+      // ======================================================================
+      window.switchTab = function (tabId) {
+        state.activeTab = tabId;
+        document.querySelectorAll('.view-section').forEach((sec) => {
+          sec.classList.add('hidden');
+        });
+        const target = document.getElementById('view-' + tabId);
+        if (target) target.classList.remove('hidden');
+
+        document.querySelectorAll('.nav-btn').forEach((btn) => {
+          const isMatch = btn.getAttribute('data-tab') === tabId;
+          if (isMatch) {
+            btn.className = 'nav-btn flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition bg-[#C81E1E] text-white shadow';
+          } else {
+            btn.className = 'nav-btn flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition text-slate-200 hover:bg-white/10';
+          }
+        });
+
+        if (tabId === 'studio') {
+          renderBannerPreview();
+          setTimeout(fitPreviewToScreen, 60);
+        } else if (tabId === 'history') {
+          renderHistoryView();
+        } else if (tabId === 'dashboard') {
+          renderDashboardView();
+        } else if (tabId === 'qr-manager') {
+          renderQRManagerView();
+        } else if (tabId === 'settings') {
+          renderSettingsView();
+        }
+      };
+
+      // ======================================================================
+      // 5. APPEARANCE (COLOR & FONT) & RIGHT-SIDE NOTICE CONTROLS
+      // ======================================================================
+      window.setHeaderColor = function (hex) {
+        state.theme.headerColor = hex;
+        const hexLbl = document.getElementById('header-color-hex');
+        const picker = document.getElementById('picker-header-color');
+        if (hexLbl) hexLbl.textContent = hex.toUpperCase();
+        if (picker) picker.value = hex;
+        document.documentElement.style.setProperty('--header-bg', hex);
+        renderBannerPreview();
+      };
+
+      window.setStripColor = function (hex) {
+        state.theme.stripColor = hex;
+        const hexLbl = document.getElementById('strip-color-hex');
+        const picker = document.getElementById('picker-strip-color');
+        if (hexLbl) hexLbl.textContent = hex.toUpperCase();
+        if (picker) picker.value = hex;
+        document.documentElement.style.setProperty('--strip-bg', hex);
+        renderBannerPreview();
+      };
+
+      window.setHindiFont = function (fontName) {
+        state.theme.hindiFont = fontName;
+        const stack = FONT_STACK_MAP[fontName] || FONT_STACK_MAP['Noto Sans Devanagari'];
+        document.documentElement.style.setProperty('--hindi-font', stack);
+        const sel = document.getElementById('select-hindi-font');
+        if (sel) sel.value = fontName;
+        renderBannerPreview();
+      };
+
+      window.setFontScale = function (val) {
+        const num = Math.max(85, Math.min(120, parseInt(val, 10) || 100));
+        state.theme.fontScale = num;
+        const lbl = document.getElementById('font-scale-label');
+        const rng = document.getElementById('range-font-scale');
+        if (lbl) lbl.textContent = num + '%';
+        if (rng) rng.value = String(num);
+        renderBannerPreview();
+      };
+
+      window.resetThemeAppearance = function () {
+        state.theme = Object.assign({}, DEFAULT_THEME);
+        setHeaderColor(DEFAULT_THEME.headerColor);
+        setStripColor(DEFAULT_THEME.stripColor);
+        setHindiFont(DEFAULT_THEME.hindiFont);
+        setFontScale(DEFAULT_THEME.fontScale);
+        showToast('info', 'Theme Reset', 'Default RGA Navy, Red & Noto Sans Devanagari restored.');
+      };
+
+      window.handleNoticeImageUpload = function (event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        if (!file.type.startsWith('image/')) {
+          showToast('error', 'Invalid Notice Image', 'कृपया PNG, JPG या WebP नोटिस इमेज चुनें।');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = function () {
+          state.noticeAsset = {
+            dataUrl: reader.result,
+            fileName: file.name
+          };
+          updateNoticeEditorUI();
+          renderBannerPreview();
+          showToast('success', 'Official Notice Attached', 'नोटिस इमेज बैनर के दाईं ओर लगा दी गई है।');
+        };
+        reader.readAsDataURL(file);
+        event.target.value = '';
+      };
+
+      window.removeNoticeImage = function () {
+        state.noticeAsset = null;
+        updateNoticeEditorUI();
+        renderBannerPreview();
+        showToast('info', 'Notice Removed', 'दाईं ओर लगा नोटिस हटा दिया गया है।');
+      };
+
+      window.setNoticeWidth = function (val) {
+        const num = Math.max(28, Math.min(48, parseInt(val, 10) || 38));
+        state.noticeWidthPct = num;
+        const lbl = document.getElementById('notice-width-label');
+        const rng = document.getElementById('range-notice-width');
+        if (lbl) lbl.textContent = num + '%';
+        if (rng) rng.value = String(num);
+        renderBannerPreview();
+      };
+
+      function updateNoticeEditorUI() {
+        const emptyBox = document.getElementById('notice-upload-empty');
+        const activeBox = document.getElementById('notice-upload-active');
+        const thumbImg = document.getElementById('notice-editor-thumb');
+        const nameLbl = document.getElementById('notice-file-name');
+        const widthLbl = document.getElementById('notice-width-label');
+        const widthRng = document.getElementById('range-notice-width');
+
+        if (state.noticeAsset && state.noticeAsset.dataUrl) {
+          if (emptyBox) emptyBox.classList.add('hidden');
+          if (activeBox) activeBox.classList.remove('hidden');
+          if (thumbImg) thumbImg.src = state.noticeAsset.dataUrl;
+          if (nameLbl) nameLbl.textContent = state.noticeAsset.fileName || 'Official Notice';
+          if (widthLbl) widthLbl.textContent = state.noticeWidthPct + '%';
+          if (widthRng) widthRng.value = String(state.noticeWidthPct);
+        } else {
+          if (emptyBox) emptyBox.classList.remove('hidden');
+          if (activeBox) activeBox.classList.add('hidden');
+          if (thumbImg) thumbImg.src = '';
+        }
+      }
+
+      // ======================================================================
+      // 6. EDITOR FORM & DYNAMIC BULLET POINTS
+      // ======================================================================
+      function renderBulletsEditor() {
+        const listEl = document.getElementById('bullets-editor-list');
+        const countLabel = document.getElementById('bullet-count-label');
+        if (!listEl) return;
+        if (countLabel) countLabel.textContent = String(state.bullets.length);
+
+        listEl.innerHTML = state.bullets
+          .map((b, idx) => {
+            return (
+              '<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">' +
+              '<div class="flex items-center justify-between">' +
+              '<span class="text-xs font-black text-[#0B1F44] flex items-center gap-1.5">' +
+              '<span class="w-5 h-5 rounded-full bg-[#0B1F44] text-white text-[11px] inline-flex items-center justify-center">' + (idx + 1) + '</span>' +
+              'News Bullet Point ' + (idx + 1) +
+              '</span>' +
+              '<div class="flex items-center gap-1">' +
+              '<button type="button" onclick="moveBullet(' + idx + ', -1)" ' + (idx === 0 ? 'disabled' : '') + ' class="px-1.5 py-0.5 text-xs font-bold text-slate-600 hover:text-slate-900 disabled:opacity-30" title="Move Up">↑</button>' +
+              '<button type="button" onclick="moveBullet(' + idx + ', 1)" ' + (idx === state.bullets.length - 1 ? 'disabled' : '') + ' class="px-1.5 py-0.5 text-xs font-bold text-slate-600 hover:text-slate-900 disabled:opacity-30" title="Move Down">↓</button>' +
+              '<button type="button" onclick="removeBulletPoint(' + idx + ')" class="px-1.5 py-0.5 text-xs font-bold text-red-600 hover:text-red-800" title="Remove Bullet">✕</button>' +
+              '</div>' +
+              '</div>' +
+              '<textarea rows="2" oninput="updateBulletText(' + idx + ', this.value)" placeholder="समाचार बिंदु ' + (idx + 1) + ' यहाँ लिखें..." class="font-hindi w-full rounded-lg border border-slate-300 bg-white focus:border-[#0B1F44] focus:outline-none p-2.5 text-sm font-medium text-slate-900 leading-relaxed">' +
+              escapeHTML(b.text) +
+              '</textarea>' +
+              '</div>'
+            );
+          })
+          .join('');
+      }
+
+      window.addBulletPoint = function () {
+        state.bullets.push({ id: 'b-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5), text: '' });
+        renderBulletsEditor();
+        renderBannerPreview();
+      };
+
+      window.removeBulletPoint = function (idx) {
+        if (state.bullets.length <= 1) {
+          showToast('warning', 'Minimum 1 Bullet Required', 'कम से कम एक समाचार बिंदु आवश्यक है।');
+          return;
+        }
+        state.bullets.splice(idx, 1);
+        renderBulletsEditor();
+        renderBannerPreview();
+      };
+
+      window.moveBullet = function (idx, dir) {
+        const target = idx + dir;
+        if (target < 0 || target >= state.bullets.length) return;
+        const temp = state.bullets[idx];
+        state.bullets[idx] = state.bullets[target];
+        state.bullets[target] = temp;
+        renderBulletsEditor();
+        renderBannerPreview();
+      };
+
+      window.updateBulletText = function (idx, val) {
+        if (state.bullets[idx]) {
+          state.bullets[idx].text = val;
+          renderBannerPreview();
+        }
+      };
+
+      window.handleFormChange = function () {
+        const hEl = document.getElementById('input-headline');
+        const dEl = document.getElementById('input-date');
+        const sEl = document.getElementById('input-source');
+        const fEl = document.getElementById('input-footer-msg');
+
+        if (hEl) state.headline = hEl.value;
+        if (dEl) state.newsDate = dEl.value || getTodayISO();
+        if (sEl) state.sourceWebsite = sEl.value;
+        if (fEl) state.footerMessageOverride = fEl.value;
+
+        renderBannerPreview();
+      };
+
+      window.resetEditorForm = function () {
+        state.editingBannerId = null;
+        state.headline = '';
+        state.bullets = [{ id: 'b-' + Date.now(), text: '' }];
+        state.newsDate = getTodayISO();
+        state.sourceWebsite = '';
+        state.footerMessageOverride = '';
+        state.noticeAsset = null;
+        syncInputsFromState();
+        updateNoticeEditorUI();
+        renderBulletsEditor();
+        renderBannerPreview();
+        showToast('info', 'Editor Cleared', 'नया बुलेटिन बनाने के लिए फॉर्म साफ़ कर दिया गया है।');
+      };
+
+      window.loadSamplePreset = function (index) {
+        const preset = SAMPLE_PRESETS[index];
+        if (!preset) return;
+        state.editingBannerId = null;
+        state.headline = preset.headline;
+        state.sourceWebsite = preset.sourceWebsite;
+        state.newsDate = getTodayISO();
+        state.bullets = preset.bullets.map((t, i) => ({ id: 'preset-' + Date.now() + '-' + i, text: t }));
+        syncInputsFromState();
+        renderBulletsEditor();
+        renderBannerPreview();
+        showToast('success', 'Sample News Loaded', 'सैंपल हिंदी समाचार लोड हो गया है।');
+      };
+
+      function syncInputsFromState() {
+        const hEl = document.getElementById('input-headline');
+        const dEl = document.getElementById('input-date');
+        const sEl = document.getElementById('input-source');
+        const fEl = document.getElementById('input-footer-msg');
+        if (hEl) hEl.value = state.headline;
+        if (dEl) dEl.value = state.newsDate;
+        if (sEl) sEl.value = state.sourceWebsite;
+        if (fEl) fEl.value = state.footerMessageOverride;
+
+        // Sync Theme Controls
+        const hHex = document.getElementById('header-color-hex');
+        const hPick = document.getElementById('picker-header-color');
+        const sHex = document.getElementById('strip-color-hex');
+        const sPick = document.getElementById('picker-strip-color');
+        const fSel = document.getElementById('select-hindi-font');
+        const fRng = document.getElementById('range-font-scale');
+        const fLbl = document.getElementById('font-scale-label');
+
+        if (hHex) hHex.textContent = state.theme.headerColor.toUpperCase();
+        if (hPick) hPick.value = state.theme.headerColor;
+        if (sHex) sHex.textContent = state.theme.stripColor.toUpperCase();
+        if (sPick) sPick.value = state.theme.stripColor;
+        if (fSel) fSel.value = state.theme.hindiFont;
+        if (fRng) fRng.value = String(state.theme.fontScale);
+        if (fLbl) fLbl.textContent = state.theme.fontScale + '%';
+
+        document.documentElement.style.setProperty('--header-bg', state.theme.headerColor);
+        document.documentElement.style.setProperty('--strip-bg', state.theme.stripColor);
+        document.documentElement.style.setProperty(
+          '--hindi-font',
+          FONT_STACK_MAP[state.theme.hindiFont] || FONT_STACK_MAP['Noto Sans Devanagari']
+        );
+      }
+
+      // ======================================================================
+      // 7. AUTOMATIC HINDI TYPOGRAPHY & LIVE A4 BANNER RENDERER
+      // ======================================================================
+      function computeHeadlineMetrics(text) {
+        const scale = (state.theme.fontScale || 100) / 100;
+        const len = text.length;
+        let base = { fontSize: 28, lineHeight: 1.32, padY: 18 };
+        if (len <= 45) base = { fontSize: 28, lineHeight: 1.32, padY: 18 };
+        else if (len <= 85) base = { fontSize: 24.5, lineHeight: 1.32, padY: 16 };
+        else if (len <= 130) base = { fontSize: 21, lineHeight: 1.3, padY: 14 };
+        else if (len <= 175) base = { fontSize: 18.5, lineHeight: 1.28, padY: 12 };
+        else base = { fontSize: 16.5, lineHeight: 1.25, padY: 10 };
+
+        return {
+          fontSize: Number((base.fontSize * scale).toFixed(1)),
+          lineHeight: base.lineHeight,
+          padY: base.padY
+        };
+      }
+
+      function computeBulletMetrics(validBullets, hasNotice) {
+        const scale = (state.theme.fontScale || 100) / 100;
+        const count = validBullets.length;
+        const totalChars = validBullets.reduce((acc, b) => acc + b.text.length, 0);
+        const effectiveChars = hasNotice ? Math.round(totalChars * 1.35) : totalChars;
+
+        let base;
+        if (count <= 3 && effectiveChars <= 340) {
+          base = { fontSize: 19.5, lineHeight: 1.52, padY: 15, padX: 17, gap: 14, badge: 28 };
+        } else if (count <= 4 && effectiveChars <= 540) {
+          base = { fontSize: 17.2, lineHeight: 1.46, padY: 12, padX: 15, gap: 11, badge: 25 };
+        } else if (count <= 5 && effectiveChars <= 760) {
+          base = { fontSize: 15.4, lineHeight: 1.4, padY: 10, padX: 13, gap: 9, badge: 23 };
+        } else if (count <= 7 && effectiveChars <= 1020) {
+          base = { fontSize: 14, lineHeight: 1.35, padY: 8, padX: 12, gap: 7, badge: 21 };
+        } else {
+          base = { fontSize: 13, lineHeight: 1.3, padY: 6.5, padX: 11, gap: 6, badge: 19 };
+        }
+
+        return {
+          fontSize: Number((base.fontSize * scale).toFixed(1)),
+          lineHeight: base.lineHeight,
+          padY: base.padY,
+          padX: base.padX,
+          gap: base.gap,
+          badge: base.badge
+        };
+      }
+
+      function renderBannerPreview() {
+        const cleanHeadline = normalizeHindiText(state.headline) || 'आज की मुख्य खबर यहाँ लिखें — RGA DIGITAL SEVA समाचार बुलेटिन';
+        const formattedDate = formatBannerDate(state.newsDate);
+        const headerColor = state.theme.headerColor || '#0B1F44';
+        const stripColor = state.theme.stripColor || '#C81E1E';
+        const stripDark = darkenHex(stripColor, 38);
+        const S = Object.assign({}, DEFAULT_SETTINGS, state.settings);
+
+        // Update Character Counter & Date Hint
+        const charCountEl = document.getElementById('headline-char-count');
+        if (charCountEl) charCountEl.textContent = state.headline.length + ' chars';
+        const dateHintEl = document.getElementById('formatted-date-hint');
+        if (dateHintEl) dateHintEl.textContent = (S.datePrefix ? S.datePrefix + ' ' : '') + formattedDate;
+
+        // Apply Theme Colors to Master Banner DOM
+        const topRibbon = document.getElementById('tpl-top-ribbon');
+        if (topRibbon) {
+          topRibbon.style.background = 'linear-gradient(90deg, ' + stripColor + ' 0%, #F59E0B 50%, ' + stripColor + ' 100%)';
+        }
+        const headerBox = document.getElementById('tpl-header-box');
+        if (headerBox) headerBox.style.backgroundColor = headerColor;
+
+        const headerDot = document.getElementById('tpl-header-dot');
+        if (headerDot) headerDot.style.backgroundColor = stripColor;
+
+        const emblemBox = document.getElementById('tpl-emblem-box');
+        if (emblemBox) {
+          emblemBox.style.background = 'linear-gradient(135deg, ' + stripColor + ', ' + stripDark + ')';
+        }
+
+        const breakingBadge = document.getElementById('tpl-breaking-badge');
+        if (breakingBadge) {
+          breakingBadge.style.backgroundColor = headerColor;
+          breakingBadge.textContent = S.breakingLabel;
+        }
+
+        const dateBox = document.getElementById('tpl-date-text');
+        if (dateBox) {
+          dateBox.style.backgroundColor = headerColor;
+          dateBox.textContent = (S.datePrefix ? S.datePrefix + ' ' : '') + formattedDate;
+        }
+
+        const sectionBar = document.getElementById('tpl-section-bar');
+        if (sectionBar) sectionBar.style.backgroundColor = stripColor;
+
+        const sectionHeading = document.getElementById('tpl-section-heading');
+        if (sectionHeading) sectionHeading.style.color = headerColor;
+
+        const sectionSlash = document.getElementById('tpl-section-slash');
+        if (sectionSlash) sectionSlash.style.color = stripColor;
+
+        const footerBox = document.getElementById('tpl-footer-box');
+        if (footerBox) footerBox.style.backgroundColor = headerColor;
+
+        // All Master Brand & Template Words
+        document.getElementById('tpl-top-label').textContent = S.topLabel;
+        document.getElementById('tpl-brand-name').textContent = S.brandName;
+        document.getElementById('tpl-tagline').textContent = S.tagline;
+        document.getElementById('tpl-emblem-l1').textContent = S.emblemLine1;
+        document.getElementById('tpl-emblem-l2').textContent = S.emblemLine2;
+        document.getElementById('tpl-emblem-l3').textContent = S.emblemLine3;
+
+        const noticePanel = document.getElementById('tpl-notice-right-panel');
+        const noticeImg = document.getElementById('tpl-notice-img');
+        const noticeTag = document.getElementById('tpl-notice-header-tag');
+
+        document.getElementById('tpl-section-hindi').textContent = S.sectionHindi;
+        document.getElementById('tpl-section-en').textContent = S.sectionEn;
+        document.getElementById('tpl-verified-text').textContent = S.verifiedLabel;
+        if (noticeTag) noticeTag.textContent = S.noticeHeaderLabel;
+
+        document.getElementById('tpl-watermark-main').textContent = S.watermarkText;
+        document.getElementById('tpl-watermark-sub').textContent = S.watermarkSub;
+        document.documentElement.style.setProperty('--wm-opacity', String((S.watermarkOpacity || 8) / 100));
+
+        document.getElementById('tpl-footer-join').textContent = S.footerJoinText;
+        document.getElementById('tpl-footer-brand').textContent = S.brandName;
+        document.getElementById('tpl-channel-name').textContent = S.officialChannelName;
+        document.getElementById('tpl-scan-label').textContent = S.scanChannelLabel;
+
+        const footerMsg = normalizeHindiText(state.footerMessageOverride) || S.defaultFooterMessage;
+        document.getElementById('tpl-footer-msg').textContent = footerMsg;
+
+        // Headline Strip Auto-Scaling
+        const hMetrics = computeHeadlineMetrics(cleanHeadline);
+        const stripEl = document.getElementById('tpl-headline-strip');
+        const hTextEl = document.getElementById('tpl-headline-text');
+        stripEl.style.backgroundColor = stripColor;
+        stripEl.style.paddingTop = hMetrics.padY + 'px';
+        stripEl.style.paddingBottom = hMetrics.padY + 'px';
+        hTextEl.style.fontSize = hMetrics.fontSize + 'px';
+        hTextEl.style.lineHeight = String(hMetrics.lineHeight);
+        hTextEl.textContent = cleanHeadline;
+
+        // Source Website
+        const srcWrap = document.getElementById('tpl-source-badge-container');
+        if (state.sourceWebsite && state.sourceWebsite.trim().length > 0) {
+          srcWrap.innerHTML =
+            '<span style="color:' + headerColor + ';" class="font-ui inline-flex items-center gap-1.5 text-[11px] font-bold bg-white border border-slate-300 px-3 py-1 rounded-md">' +
+            '<span style="background-color:' + stripColor + ';" class="w-1.5 h-1.5 rounded-full inline-block"></span>' +
+            'SOURCE: ' + escapeHTML(state.sourceWebsite.trim()) +
+            '</span>';
+        } else {
+          srcWrap.innerHTML =
+            '<span class="font-ui text-[11px] font-bold tracking-wider uppercase text-slate-500">' +
+            escapeHTML(S.defaultSourceText) +
+            '</span>';
+        }
+
+        // Right-Side Official Notice Panel
+        const hasNotice = Boolean(state.noticeAsset && state.noticeAsset.dataUrl);
+        if (hasNotice && noticePanel && noticeImg) {
+          noticePanel.classList.remove('hidden');
+          noticePanel.style.width = state.noticeWidthPct + '%';
+          noticeImg.src = state.noticeAsset.dataUrl;
+          if (noticeTag) noticeTag.style.backgroundColor = headerColor;
+        } else if (noticePanel) {
+          noticePanel.classList.add('hidden');
+          if (noticeImg) noticeImg.src = '';
+        }
+
+        // Valid Bullets Auto-Scaling & Rendering
+        const validBullets = state.bullets
+          .map((b) => ({ id: b.id, text: normalizeHindiText(b.text) }))
+          .filter((b) => b.text.length > 0);
+
+        const renderList = validBullets.length > 0
+          ? validBullets
+          : [{ id: 'empty', text: 'मुख्य समाचार बिंदु 1 यहाँ प्रदर्शित होगा। बाएं पैनल में अपना समाचार लिखें।' }];
+
+        const bMetrics = computeBulletMetrics(renderList, hasNotice);
+        const listEl = document.getElementById('tpl-bullets-list');
+        listEl.style.gap = bMetrics.gap + 'px';
+
+        listEl.innerHTML = renderList
+          .map((item, i) => {
+            return (
+              '<div style="padding: ' + bMetrics.padY + 'px ' + bMetrics.padX + 'px; border-left: 6px solid ' + headerColor + ';" ' +
+              'class="bg-slate-50/90 border border-slate-200/85 rounded-r-xl rounded-l-sm flex items-start gap-3">' +
+              '<span style="background-color: ' + headerColor + '; width: ' + bMetrics.badge + 'px; height: ' + bMetrics.badge + 'px; font-size: ' + Math.max(12, Math.round(bMetrics.badge * 0.52)) + 'px;" ' +
+              'class="font-ui shrink-0 mt-0.5 rounded-full text-white font-extrabold inline-flex items-center justify-center">' +
+              (i + 1) +
+              '</span>' +
+              '<p style="font-size: ' + bMetrics.fontSize + 'px; line-height: ' + bMetrics.lineHeight + ';" ' +
+              'class="font-hindi font-semibold text-slate-900 text-left break-words flex-1 m-0">' +
+              escapeHTML(item.text) +
+              '</p>' +
+              '</div>'
+            );
+          })
+          .join('');
+
+        // Original QR Code Display (Never Regenerated or Cropped)
+        const qrImgEl = document.getElementById('tpl-qr-img');
+        const qrMissingEl = document.getElementById('tpl-qr-missing-box');
+        if (state.qrAsset && state.qrAsset.dataUrl) {
+          qrImgEl.src = state.qrAsset.dataUrl;
+          qrImgEl.classList.remove('hidden');
+          qrMissingEl.classList.add('hidden');
+        } else {
+          qrImgEl.src = '';
+          qrImgEl.classList.add('hidden');
+          qrMissingEl.classList.remove('hidden');
+        }
+
+        // Check Single-Page A4 Overflow
+        setTimeout(() => {
+          const vp = document.getElementById('tpl-bullets-viewport');
+          const alertBox = document.getElementById('studio-overflow-alert');
+          const alertTitle = document.getElementById('studio-overflow-title');
+          if (vp && listEl && alertBox) {
+            const overflowPx = Math.round(listEl.scrollHeight - vp.clientHeight);
+            if (overflowPx > 3) {
+              alertBox.classList.remove('hidden');
+              if (alertTitle) {
+                alertTitle.textContent = '⚠️ A4 Page Capacity Warning (+' + overflowPx + 'px overflow)';
+              }
+            } else {
+              alertBox.classList.add('hidden');
+            }
+          }
+        }, 40);
+      }
+
+      // ======================================================================
+      // 8. ZOOM, FIT, FULL PREVIEW & REFRESH CONTROLS
+      // ======================================================================
+      function applyPreviewZoom(z) {
+        state.zoom = Math.max(0.3, Math.min(1.15, Number(z.toFixed(2))));
+        const holder = document.getElementById('preview-scale-holder');
+        const box = document.getElementById('preview-transform-box');
+        const label = document.getElementById('zoom-percentage-label');
+        if (holder) {
+          holder.style.width = Math.round(A4_W * state.zoom) + 'px';
+          holder.style.height = Math.round(A4_H * state.zoom) + 'px';
+        }
+        if (box) {
+          box.style.transform = 'scale(' + state.zoom + ')';
+        }
+        if (label) {
+          label.textContent = Math.round(state.zoom * 100) + '%';
+        }
+      }
+
+      window.changeZoom = function (delta) {
+        applyPreviewZoom(state.zoom + delta);
+      };
+
+      window.fitPreviewToScreen = function () {
+        const container = document.getElementById('preview-scroll-container');
+        if (!container) return;
+        const availW = container.clientWidth - 44;
+        if (availW > 120) {
+          const ideal = Math.min(0.75, Math.max(0.34, availW / A4_W));
+          applyPreviewZoom(ideal);
+        }
+      };
+
+      window.refreshPreview = function () {
+        renderBannerPreview();
+        showToast('info', 'Preview Refreshed', 'Live A4 banner layout recalculated.');
+      };
+
+      window.openFullPreviewModal = function () {
+        renderBannerPreview();
+        const modal = document.getElementById('full-preview-modal');
+        const body = document.getElementById('full-preview-body');
+        const master = document.getElementById('a4-master-banner');
+        if (!modal || !body || !master) return;
+        body.innerHTML = '';
+        const clone = master.cloneNode(true);
+        clone.removeAttribute('id');
+        clone.style.transform = 'none';
+        body.appendChild(clone);
+        modal.classList.remove('hidden');
+      };
+
+      window.closeFullPreviewModal = function () {
+        const modal = document.getElementById('full-preview-modal');
+        if (modal) modal.classList.add('hidden');
+      };
+
+      // ======================================================================
+      // 9. NATIVE HIGH-RESOLUTION CANVAS RASTERIZER (HD PNG & EXACT A4 PDF)
+      // ======================================================================
+      function wrapCanvasText(ctx, text, maxWidth) {
+        const paragraphs = String(text || '').split('\n');
+        const lines = [];
+        paragraphs.forEach((para) => {
+          const words = para.split(' ');
+          let current = '';
+          for (let i = 0; i < words.length; i++) {
+            const w = words[i];
+            const test = current ? current + ' ' + w : w;
+            if (ctx.measureText(test).width <= maxWidth) {
+              current = test;
+            } else {
+              if (current) lines.push(current);
+              if (ctx.measureText(w).width > maxWidth) {
+                let sub = '';
+                for (let c = 0; c < w.length; c++) {
+                  if (ctx.measureText(sub + w[c]).width <= maxWidth) {
+                    sub += w[c];
+                  } else {
+                    if (sub) lines.push(sub);
+                    sub = w[c];
+                  }
+                }
+                current = sub;
+              } else {
+                current = w;
+              }
+            }
+          }
+          if (current) lines.push(current);
+        });
+        return lines;
+      }
+
+      function drawRoundedRect(ctx, x, y, w, h, r) {
+        const radius = typeof r === 'number'
+          ? { tl: r, tr: r, br: r, bl: r }
+          : Object.assign({ tl: 0, tr: 0, br: 0, bl: 0 }, r);
+        ctx.beginPath();
+        ctx.moveTo(x + radius.tl, y);
+        ctx.lineTo(x + w - radius.tr, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + radius.tr);
+        ctx.lineTo(x + w, y + h - radius.br);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - radius.br, y + h);
+        ctx.lineTo(x + radius.bl, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - radius.bl);
+        ctx.lineTo(x, y + radius.tl);
+        ctx.quadraticCurveTo(x, y, x + radius.tl, y);
+        ctx.closePath();
+      }
+
+      function loadImageElement(src) {
+        return new Promise((resolve) => {
+          if (!src) {
+            resolve(null);
+            return;
+          }
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = () => resolve(null);
+          img.src = src;
+        });
+      }
+
+      async function renderBannerToHighResCanvas(scaleFactor) {
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+
+        const headerColor = state.theme.headerColor || '#0B1F44';
+        const stripColor = state.theme.stripColor || '#C81E1E';
+        const stripDark = darkenHex(stripColor, 38);
+        const hindiFontStack = FONT_STACK_MAP[state.theme.hindiFont] || FONT_STACK_MAP['Noto Sans Devanagari'];
+        const S = Object.assign({}, DEFAULT_SETTINGS, state.settings);
+
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(A4_W * scaleFactor);
+        canvas.height = Math.round(A4_H * scaleFactor);
+        const ctx = canvas.getContext('2d');
+        ctx.scale(scaleFactor, scaleFactor);
+        ctx.textBaseline = 'top';
+
+        // Background
+        ctx.fillStyle = '#F1F5F9';
+        ctx.fillRect(0, 0, A4_W, A4_H);
+
+        // Top Accent Ribbon
+        const topGrad = ctx.createLinearGradient(0, 0, A4_W, 0);
+        topGrad.addColorStop(0, stripColor);
+        topGrad.addColorStop(0.5, '#F59E0B');
+        topGrad.addColorStop(1, stripColor);
+        ctx.fillStyle = topGrad;
+        ctx.fillRect(0, 0, A4_W, 6);
+
+        // 1. HEADER SECTION
+        const headerY = 6;
+        const headerH = 122;
+        ctx.fillStyle = headerColor;
+        ctx.fillRect(0, headerY, A4_W, headerH);
+
+        // Top Label Pill
+        drawRoundedRect(ctx, 36, headerY + 18, 198, 22, 11);
+        ctx.fillStyle = 'rgba(255,255,255,0.12)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        ctx.fillStyle = stripColor;
+        ctx.beginPath();
+        ctx.arc(49, headerY + 29, 4, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '800 11px Inter, sans-serif';
+        ctx.fillText(S.topLabel, 60, headerY + 23);
+
+        // Main Brand Title
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '900 38px Inter, sans-serif';
+        ctx.fillText(S.brandName, 36, headerY + 46);
+
+        // Tagline
+        ctx.fillStyle = '#FCD34D';
+        ctx.font = '700 11.5px Inter, sans-serif';
+        ctx.fillText(S.tagline, 36, headerY + 91);
+
+        // Right Emblem Badge
+        const badgeX = A4_W - 36 - 64;
+        const badgeY = headerY + 24;
+        const badgeGrad = ctx.createLinearGradient(badgeX, badgeY, badgeX + 64, badgeY + 64);
+        badgeGrad.addColorStop(0, stripColor);
+        badgeGrad.addColorStop(1, stripDark);
+        drawRoundedRect(ctx, badgeX, badgeY, 64, 64, 14);
+        ctx.fillStyle = badgeGrad;
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.textAlign = 'center';
+        ctx.font = '900 18px Inter, sans-serif';
+        ctx.fillText(S.emblemLine1, badgeX + 32, badgeY + 11);
+        ctx.font = '700 8px Inter, sans-serif';
+        ctx.fillText(S.emblemLine2, badgeX + 32, badgeY + 31);
+        ctx.fillStyle = '#FCD34D';
+        ctx.fillRect(badgeX + 16, badgeY + 42, 32, 1.5);
+        ctx.font = '800 7.5px Inter, sans-serif';
+        ctx.fillText(S.emblemLine3, badgeX + 32, badgeY + 47);
+        ctx.textAlign = 'left';
+
+        // 2. FULL-WIDTH HEADLINE STRIP
+        const cleanHeadline = normalizeHindiText(state.headline) || 'आज की मुख्य खबर यहाँ लिखें — RGA DIGITAL SEVA समाचार बुलेटिन';
+        const hMetrics = computeHeadlineMetrics(cleanHeadline);
+        ctx.font = '700 ' + hMetrics.fontSize + 'px ' + hindiFontStack;
+        const headlineLines = wrapCanvasText(ctx, cleanHeadline, A4_W - 72 - 82);
+        const lineHeightPx = Math.round(hMetrics.fontSize * hMetrics.lineHeight);
+        const stripH = Math.max(58, headlineLines.length * lineHeightPx + hMetrics.padY * 2);
+        const stripY = headerY + headerH;
+
+        ctx.fillStyle = stripColor;
+        ctx.fillRect(0, stripY, A4_W, stripH);
+
+        // BREAKING Badge
+        drawRoundedRect(ctx, 36, stripY + hMetrics.padY + 3, 70, 22, 4);
+        ctx.fillStyle = headerColor;
+        ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '900 10px Inter, sans-serif';
+        ctx.fillText(S.breakingLabel, 44, stripY + hMetrics.padY + 9);
+
+        // Headline Lines
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '700 ' + hMetrics.fontSize + 'px ' + hindiFontStack;
+        headlineLines.forEach((line, idx) => {
+          ctx.fillText(line, 118, stripY + hMetrics.padY + idx * lineHeightPx);
+        });
+
+        // 3. DATE & SOURCE STRIP
+        const metaY = stripY + stripH + 10;
+        const formattedDate = (S.datePrefix ? S.datePrefix + ' ' : '') + formatBannerDate(state.newsDate);
+
+        if (state.sourceWebsite && state.sourceWebsite.trim()) {
+          const srcLabel = 'SOURCE: ' + state.sourceWebsite.trim();
+          ctx.font = '700 11px Inter, sans-serif';
+          const srcW = Math.min(440, ctx.measureText(srcLabel).width + 28);
+          drawRoundedRect(ctx, 36, metaY, srcW, 24, 6);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fill();
+          ctx.strokeStyle = '#CBD5E1';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          ctx.fillStyle = stripColor;
+          ctx.beginPath();
+          ctx.arc(48, metaY + 12, 3, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = headerColor;
+          ctx.fillText(srcLabel, 56, metaY + 6);
+        } else {
+          ctx.fillStyle = '#64748B';
+          ctx.font = '700 11px Inter, sans-serif';
+          ctx.fillText(S.defaultSourceText, 36, metaY + 6);
+        }
+
+        ctx.font = '800 12px Inter, sans-serif';
+        const dateBoxW = ctx.measureText(formattedDate).width + 26;
+        const dateBoxX = A4_W - 36 - dateBoxW;
+        drawRoundedRect(ctx, dateBoxX, metaY, dateBoxW, 25, 6);
+        ctx.fillStyle = headerColor;
+        ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText(formattedDate, dateBoxX + 13, metaY + 6);
+
+        // 4. MAIN WHITE ROUNDED NEWS CARD
+        const footerH = 154;
+        const cardX = 32;
+        const cardY = metaY + 34;
+        const cardW = A4_W - 64;
+        const cardH = A4_H - footerH - cardY - 10;
+
+        drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 16);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fill();
+        ctx.strokeStyle = '#E2E8F0';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        // Card Header Row
+        const innerX = cardX + 28;
+        const innerW = cardW - 56;
+        const cardHeadY = cardY + 20;
+
+        ctx.fillStyle = stripColor;
+        drawRoundedRect(ctx, innerX, cardHeadY, 10, 24, 3);
+        ctx.fill();
+
+        ctx.fillStyle = headerColor;
+        ctx.font = '800 17px ' + hindiFontStack;
+        ctx.fillText(S.sectionHindi, innerX + 18, cardHeadY + 2);
+        const hindiTitleW = ctx.measureText(S.sectionHindi).width;
+
+        ctx.fillStyle = stripColor;
+        ctx.font = '900 16px Inter, sans-serif';
+        ctx.fillText('//', innerX + 18 + hindiTitleW + 8, cardHeadY + 3);
+
+        ctx.fillStyle = '#334155';
+        ctx.font = '800 14px Inter, sans-serif';
+        ctx.fillText(S.sectionEn, innerX + 18 + hindiTitleW + 28, cardHeadY + 4);
+
+        // VERIFIED REPORT Badge
+        const verW = 142;
+        const verX = innerX + innerW - verW;
+        drawRoundedRect(ctx, verX, cardHeadY, verW, 24, 12);
+        ctx.fillStyle = '#ECFDF5';
+        ctx.fill();
+        ctx.strokeStyle = '#A7F3D0';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        ctx.fillStyle = '#059669';
+        ctx.beginPath();
+        ctx.arc(verX + 14, cardHeadY + 12, 4, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#065F46';
+        ctx.font = '800 10.5px Inter, sans-serif';
+        ctx.fillText(S.verifiedLabel, verX + 24, cardHeadY + 6);
+
+        // Horizontal Divider
+        const divY = cardHeadY + 36;
+        const divGrad = ctx.createLinearGradient(innerX, divY, innerX + innerW, divY);
+        divGrad.addColorStop(0, headerColor);
+        divGrad.addColorStop(0.65, '#CBD5E1');
+        divGrad.addColorStop(1, 'rgba(203,213,225,0)');
+        ctx.fillStyle = divGrad;
+        ctx.fillRect(innerX, divY, innerW, 1.5);
+
+        // Calculate Split Geometry if Right-Side Notice is present
+        const hasNotice = Boolean(state.noticeAsset && state.noticeAsset.dataUrl);
+        const gapBetweenCols = 16;
+        const noticeColW = hasNotice ? Math.round((innerW * state.noticeWidthPct) / 100) : 0;
+        const bulletsColW = hasNotice ? innerW - noticeColW - gapBetweenCols : innerW;
+
+        let cursorY = divY + 16;
+        const maxBottomY = cardY + cardH - 18;
+        const contentAreaH = maxBottomY - cursorY;
+
+        // Render Right-Side Notice Card if uploaded
+        if (hasNotice) {
+          const noticeX = innerX + bulletsColW + gapBetweenCols;
+          drawRoundedRect(ctx, noticeX, cursorY, noticeColW, contentAreaH, 12);
+          ctx.fillStyle = '#F8FAFC';
+          ctx.fill();
+          ctx.strokeStyle = '#CBD5E1';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+
+          // Notice Header Tag
+          const tagH = 22;
+          drawRoundedRect(ctx, noticeX + 8, cursorY + 8, noticeColW - 16, tagH, 6);
+          ctx.fillStyle = headerColor;
+          ctx.fill();
+          ctx.fillStyle = '#FFFFFF';
+          ctx.textAlign = 'center';
+          ctx.font = '800 9.5px Inter, "Noto Sans Devanagari", sans-serif';
+          ctx.fillText(S.noticeHeaderLabel, noticeX + noticeColW / 2, cursorY + 13);
+          ctx.textAlign = 'left';
+
+          // Notice Image Box
+          const imgFrameX = noticeX + 8;
+          const imgFrameY = cursorY + 8 + tagH + 6;
+          const imgFrameW = noticeColW - 16;
+          const imgFrameH = contentAreaH - 16 - tagH - 6;
+
+          drawRoundedRect(ctx, imgFrameX, imgFrameY, imgFrameW, imgFrameH, 8);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fill();
+          ctx.strokeStyle = '#E2E8F0';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          const noticeImgObj = await loadImageElement(state.noticeAsset.dataUrl);
+          if (noticeImgObj) {
+            const pad = 4;
+            const availW = imgFrameW - pad * 2;
+            const availH = imgFrameH - pad * 2;
+            const ratio = Math.min(availW / noticeImgObj.naturalWidth, availH / noticeImgObj.naturalHeight);
+            const drawW = noticeImgObj.naturalWidth * ratio;
+            const drawH = noticeImgObj.naturalHeight * ratio;
+            const drawX = imgFrameX + (imgFrameW - drawW) / 2;
+            const drawY = imgFrameY + (imgFrameH - drawH) / 2;
+            ctx.drawImage(noticeImgObj, drawX, drawY, drawW, drawH);
+          }
+        }
+
+        // Render Hindi Bullet Cards inside Left Column
+        const validBullets = state.bullets
+          .map((b) => ({ id: b.id, text: normalizeHindiText(b.text) }))
+          .filter((b) => b.text.length > 0);
+        const renderList = validBullets.length > 0
+          ? validBullets
+          : [{ id: 'empty', text: 'मुख्य समाचार बिंदु 1 यहाँ प्रदर्शित होगा।' }];
+
+        const bMetrics = computeBulletMetrics(renderList, hasNotice);
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(innerX - 2, cursorY - 2, bulletsColW + 4, contentAreaH + 4);
+        ctx.clip();
+
+        renderList.forEach((item, idx) => {
+          ctx.font = '600 ' + bMetrics.fontSize + 'px ' + hindiFontStack;
+          const textMaxW = bulletsColW - bMetrics.padX * 2 - bMetrics.badge - 18;
+          const lines = wrapCanvasText(ctx, item.text, textMaxW);
+          const bLineH = Math.round(bMetrics.fontSize * bMetrics.lineHeight);
+          const boxH = Math.max(bMetrics.badge + bMetrics.padY * 2, lines.length * bLineH + bMetrics.padY * 2);
+
+          // Bullet Card Background
+          drawRoundedRect(ctx, innerX, cursorY, bulletsColW, boxH, 10);
+          ctx.fillStyle = 'rgba(248, 250, 252, 0.92)';
+          ctx.fill();
+          ctx.strokeStyle = '#E2E8F0';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          // Left Accent Border
+          drawRoundedRect(ctx, innerX, cursorY, 6, boxH, { tl: 4, bl: 4, tr: 0, br: 0 });
+          ctx.fillStyle = headerColor;
+          ctx.fill();
+
+          // Number Badge Circle
+          const badgeCx = innerX + bMetrics.padX + bMetrics.badge / 2 + 2;
+          const badgeCy = cursorY + bMetrics.padY + bMetrics.badge / 2;
+          ctx.fillStyle = headerColor;
+          ctx.beginPath();
+          ctx.arc(badgeCx, badgeCy, bMetrics.badge / 2, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.textAlign = 'center';
+          ctx.font = '800 ' + Math.max(12, Math.round(bMetrics.badge * 0.5)) + 'px Inter, sans-serif';
+          ctx.fillText(String(idx + 1), badgeCx, badgeCy - Math.round(bMetrics.badge * 0.28));
+          ctx.textAlign = 'left';
+
+          // Hindi Bullet Paragraph
+          ctx.fillStyle = '#0F172A';
+          ctx.font = '600 ' + bMetrics.fontSize + 'px ' + hindiFontStack;
+          const textX = innerX + bMetrics.padX + bMetrics.badge + 16;
+          lines.forEach((ln, li) => {
+            ctx.fillText(ln, textX, cursorY + bMetrics.padY + li * bLineH);
+          });
+
+          cursorY += boxH + bMetrics.gap;
+        });
+        ctx.restore();
+
+        // 5. FOOTER SECTION
+        const footBoxX = 32;
+        const footBoxY = A4_H - footerH;
+        const footBoxW = A4_W - 64;
+        const footBoxH = 136;
+
+        drawRoundedRect(ctx, footBoxX, footBoxY, footBoxW, footBoxH, 16);
+        ctx.fillStyle = headerColor;
+        ctx.fill();
+
+        const fLeftX = footBoxX + 18;
+        const fLeftW = footBoxW - 156;
+
+        ctx.fillStyle = '#FCD34D';
+        ctx.font = '800 11px Inter, sans-serif';
+        ctx.fillText(S.footerJoinText, fLeftX, footBoxY + 14);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '900 22px Inter, sans-serif';
+        ctx.fillText(S.brandName, fLeftX, footBoxY + 30);
+
+        // Green WhatsApp Strip
+        const waY = footBoxY + 60;
+        const waH = 60;
+        const waGrad = ctx.createLinearGradient(fLeftX, waY, fLeftX + fLeftW, waY);
+        waGrad.addColorStop(0, '#128C7E');
+        waGrad.addColorStop(1, '#075E54');
+        drawRoundedRect(ctx, fLeftX, waY, fLeftW, waH, 12);
+        ctx.fillStyle = waGrad;
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(52, 211, 153, 0.35)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        ctx.fillStyle = '#25D366';
+        ctx.beginPath();
+        ctx.arc(fLeftX + 28, waY + 30, 17, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(fLeftX + 28, waY + 29, 9, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(fLeftX + 21, waY + 35);
+        ctx.lineTo(fLeftX + 19, waY + 40);
+        ctx.lineTo(fLeftX + 25, waY + 37);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#A7F3D0';
+        ctx.font = '800 10px Inter, sans-serif';
+        ctx.fillText(S.officialChannelName, fLeftX + 54, waY + 9);
+
+        const fMsg = normalizeHindiText(state.footerMessageOverride) || S.defaultFooterMessage;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '600 12px ' + hindiFontStack;
+        const fLines = wrapCanvasText(ctx, fMsg, fLeftW - 66).slice(0, 2);
+        fLines.forEach((fl, fi) => {
+          ctx.fillText(fl, fLeftX + 54, waY + 23 + fi * 16);
+        });
+
+        // Right Column: ORIGINAL WHATSAPP QR CODE (Aspect-Preserved, Never Cropped)
+        const qrBoxSize = 98;
+        const qrBoxX = footBoxX + footBoxW - qrBoxSize - 18;
+        const qrBoxY = footBoxY + 12;
+
+        drawRoundedRect(ctx, qrBoxX, qrBoxY, qrBoxSize, qrBoxSize, 12);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fill();
+        ctx.strokeStyle = '#34D399';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        if (state.qrAsset && state.qrAsset.dataUrl) {
+          const qrImg = await loadImageElement(state.qrAsset.dataUrl);
+          if (qrImg) {
+            const pad = 6;
+            const avail = qrBoxSize - pad * 2;
+            const ratio = Math.min(avail / qrImg.naturalWidth, avail / qrImg.naturalHeight);
+            const drawW = qrImg.naturalWidth * ratio;
+            const drawH = qrImg.naturalHeight * ratio;
+            const drawX = qrBoxX + (qrBoxSize - drawW) / 2;
+            const drawY = qrBoxY + (qrBoxSize - drawH) / 2;
+            ctx.imageSmoothingEnabled = false;
+            ctx.drawImage(qrImg, drawX, drawY, drawW, drawH);
+            ctx.imageSmoothingEnabled = true;
+          }
+        }
+
+        // SCAN CHANNEL Pill below QR
+        drawRoundedRect(ctx, qrBoxX + 4, qrBoxY + qrBoxSize + 5, qrBoxSize - 8, 16, 8);
+        ctx.fillStyle = 'rgba(255,255,255,0.12)';
+        ctx.fill();
+        ctx.fillStyle = '#6EE7B7';
+        ctx.textAlign = 'center';
+        ctx.font = '900 9.5px Inter, sans-serif';
+        ctx.fillText(S.scanChannelLabel, qrBoxX + qrBoxSize / 2, qrBoxY + qrBoxSize + 8);
+        ctx.textAlign = 'left';
+
+        // TOP OVERLAY WATERMARK (Drawn LAST so it floats lightly above white card, header & bullets)
+        ctx.save();
+        ctx.translate(A4_W / 2, A4_H / 2);
+        ctx.rotate((-32 * Math.PI) / 180);
+        const wmAlpha = ((S.watermarkOpacity || 8) / 100).toFixed(3);
+        ctx.fillStyle = 'rgba(200, 30, 30, ' + wmAlpha + ')';
+        ctx.textAlign = 'center';
+        ctx.font = '900 62px Inter, sans-serif';
+        ctx.fillText(S.watermarkText, 0, -24);
+        ctx.font = '900 22px Inter, sans-serif';
+        ctx.fillText(S.watermarkSub, 0, 38);
+        ctx.restore();
+        ctx.textAlign = 'left';
+
+        return canvas;
+      }
+
+      // ======================================================================
+      // 10. PURE ZERO-DEPENDENCY A4 PDF GENERATOR (210mm x 297mm Portrait)
+      // ======================================================================
+      function buildExactA4PdfBlob(canvas) {
+        const jpegDataUrl = canvas.toDataURL('image/jpeg', 0.96);
+        const base64 = jpegDataUrl.split(',')[1];
+        const raw = atob(base64);
+        const imgBytes = new Uint8Array(raw.length);
+        for (let i = 0; i < raw.length; i++) {
+          imgBytes[i] = raw.charCodeAt(i);
+        }
+
+        const imgW = canvas.width;
+        const imgH = canvas.height;
+        const pdfW = '595.28';
+        const pdfH = '841.89';
+
+        const encoder = new TextEncoder();
+        const chunks = [];
+        let offset = 0;
+        const xref = [0];
+
+        function pushStr(s) {
+          const b = encoder.encode(s);
+          chunks.push(b);
+          offset += b.length;
+        }
+
+        function pushBytes(b) {
+          chunks.push(b);
+          offset += b.length;
+        }
+
+        pushStr('%PDF-1.4\n');
+        xref.push(offset);
+        pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+        xref.push(offset);
+        pushStr('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
+
+        xref.push(offset);
+        pushStr(
+          '3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + pdfW + ' ' + pdfH + '] ' +
+          '/Resources << /XObject << /Im1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n'
+        );
+
+        xref.push(offset);
+        pushStr(
+          '4 0 obj\n<< /Type /XObject /Subtype /Image /Width ' + imgW + ' /Height ' + imgH +
+          ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + imgBytes.length + ' >>\nstream\n'
+        );
+        pushBytes(imgBytes);
+        pushStr('\nendstream\nendobj\n');
+
+        const contentStream = 'q\n' + pdfW + ' 0 0 ' + pdfH + ' 0 0 cm\n/Im1 Do\nQ\n';
+        xref.push(offset);
+        pushStr('5 0 obj\n<< /Length ' + contentStream.length + ' >>\nstream\n' + contentStream + 'endstream\nendobj\n');
+
+        const xrefStart = offset;
+        pushStr('xref\n0 ' + xref.length + '\n');
+        pushStr('0000000000 65535 f \n');
+        for (let i = 1; i < xref.length; i++) {
+          pushStr(String(xref[i]).padStart(10, '0') + ' 00000 n \n');
+        }
+
+        pushStr('trailer\n<< /Size ' + xref.length + ' /Root 1 0 R >>\nstartxref\n' + xrefStart + '\n%%EOF');
+
+        return new Blob(chunks, { type: 'application/pdf' });
+      }
+
+      function triggerBlobDownload(blob, fileName) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      }
+
+      function makeSafeFileName(ext) {
+        const slug = (state.headline || 'news-bulletin')
+          .slice(0, 28)
+          .replace(/[^\u0900-\u097Fa-zA-Z0-9]+/g, '-')
+          .replace(/^-+|-+$/g, '');
+        return 'RGA-Digital-Seva-' + state.newsDate + '-' + (slug || 'Bulletin') + '.' + ext;
+      }
+
+      // ======================================================================
+      // 11. EXPORT HANDLERS (HD PNG, A4 PDF, PRINT)
+      // ======================================================================
+      window.exportBannerPNG = async function () {
+        if (!state.qrAsset || !state.qrAsset.dataUrl) {
+          showToast('error', 'Original QR Code Missing!', 'कृपया पहले QR Asset Manager में अपना असली WhatsApp QR Code अपलोड करें।');
+          return;
+        }
+        const btn = document.getElementById('btn-export-png');
+        if (btn) btn.textContent = '⏳ Rendering HD PNG...';
+
+        try {
+          const canvas = await renderBannerToHighResCanvas(2.5);
+          const fileName = makeSafeFileName('png');
+          await new Promise((resolve) => {
+            canvas.toBlob((blob) => {
+              if (blob) triggerBlobDownload(blob, fileName);
+              resolve();
+            }, 'image/png');
+          });
+
+          const saved = await saveCurrentBanner(true);
+          await logDownload(saved ? saved.id : 'unsaved', 'PNG', fileName);
+          showToast('success', 'HD PNG Downloaded', 'Saved ' + fileName + ' in high resolution.');
+        } catch (err) {
+          console.error(err);
+          showToast('error', 'PNG Export Error', 'Could not generate PNG image.');
+        } finally {
+          if (btn) btn.textContent = '🖼️ Download HD PNG';
+        }
+      };
+
+      window.exportBannerPDF = async function () {
+        if (!state.qrAsset || !state.qrAsset.dataUrl) {
+          showToast('error', 'Original QR Code Missing!', 'कृपया पहले QR Asset Manager में अपना असली WhatsApp QR Code अपलोड करें।');
+          return;
+        }
+        const btn = document.getElementById('btn-export-pdf');
+        if (btn) btn.textContent = '⏳ Generating A4 PDF...';
+
+        try {
+          const canvas = await renderBannerToHighResCanvas(2.5);
+          const pdfBlob = buildExactA4PdfBlob(canvas);
+          const fileName = makeSafeFileName('pdf');
+          triggerBlobDownload(pdfBlob, fileName);
+
+          const saved = await saveCurrentBanner(true);
+          await logDownload(saved ? saved.id : 'unsaved', 'PDF', fileName);
+          showToast('success', 'A4 PDF Downloaded', 'Exported exact 210×297 mm portrait PDF (' + fileName + ').');
+        } catch (err) {
+          console.error(err);
+          showToast('error', 'PDF Export Error', 'Could not generate A4 PDF.');
+        } finally {
+          if (btn) btn.textContent = '📄 Download A4 PDF';
+        }
+      };
+
+      window.printBanner = async function () {
+        if (!state.qrAsset || !state.qrAsset.dataUrl) {
+          showToast('error', 'Original QR Code Missing!', 'Please upload your permanent WhatsApp QR Code before printing.');
+          return;
+        }
+        const saved = await saveCurrentBanner(true);
+        await logDownload(saved ? saved.id : 'unsaved', 'PRINT', 'Print-A4-' + state.newsDate);
+        window.print();
+      };
+
+      async function logDownload(bannerId, format, fileName) {
+        state.downloads.unshift({
+          id: 'dl-' + Date.now(),
+          bannerId: bannerId,
+          bannerHeadline: normalizeHindiText(state.headline) || 'Untitled Bulletin',
+          format: format,
+          timestamp: new Date().toISOString(),
+          fileName: fileName
+        });
+        if (state.downloads.length > 60) state.downloads.length = 60;
+        await dbSet('downloads', state.downloads);
+        updateGlobalBadges();
+      }
+
+      // ======================================================================
+      // 12. BANNER HISTORY SAVE, LOAD, DELETE & BACKUP
+      // ======================================================================
+      window.saveCurrentBanner = async function (silent) {
+        const cleanHeadline = normalizeHindiText(state.headline);
+        if (!cleanHeadline) {
+          if (!silent) showToast('warning', 'Headline Required', 'कृपया मुख्य समाचार शीर्षक लिखें।');
+          return null;
+        }
+
+        let thumbDataUrl = '';
+        try {
+          const thumbCanvas = await renderBannerToHighResCanvas(0.42);
+          thumbDataUrl = thumbCanvas.toDataURL('image/jpeg', 0.8);
+        } catch (e) {}
+
+        const nowIso = new Date().toISOString();
+        const id = state.editingBannerId || 'banner-' + Date.now();
+        const existingIdx = state.banners.findIndex((b) => b.id === id);
+
+        const record = {
+          id: id,
+          headline: cleanHeadline,
+          bullets: state.bullets.map((b) => ({ id: b.id, text: normalizeHindiText(b.text) })),
+          newsDate: state.newsDate,
+          sourceWebsite: state.sourceWebsite.trim(),
+          footerMessageOverride: state.footerMessageOverride.trim(),
+          noticeAsset: state.noticeAsset ? Object.assign({}, state.noticeAsset) : null,
+          noticeWidthPct: state.noticeWidthPct,
+          theme: Object.assign({}, state.theme),
+          createdAt: existingIdx >= 0 ? state.banners[existingIdx].createdAt : nowIso,
+          updatedAt: nowIso,
+          thumbnailDataUrl: thumbDataUrl || (existingIdx >= 0 ? state.banners[existingIdx].thumbnailDataUrl : '')
+        };
+
+        if (existingIdx >= 0) {
+          state.banners[existingIdx] = record;
+        } else {
+          state.banners.unshift(record);
+        }
+        state.editingBannerId = id;
+
+        await dbSet('banners', state.banners);
+        updateGlobalBadges();
+        if (!silent) {
+          showToast('success', 'Banner Saved', 'बुलेटिन हिस्ट्री में सुरक्षित कर लिया गया है।');
+        }
+        return record;
+      };
+
+      window.editHistoryBanner = function (id) {
+        const found = state.banners.find((b) => b.id === id);
+        if (!found) return;
+        state.editingBannerId = found.id;
+        state.headline = found.headline;
+        state.bullets = found.bullets.length > 0 ? found.bullets.map((b) => ({ id: b.id, text: b.text })) : [{ id: 'b-1', text: '' }];
+        state.newsDate = found.newsDate || getTodayISO();
+        state.sourceWebsite = found.sourceWebsite || '';
+        state.footerMessageOverride = found.footerMessageOverride || '';
+        state.noticeAsset = found.noticeAsset || null;
+        state.noticeWidthPct = found.noticeWidthPct || 38;
+        state.theme = Object.assign({}, DEFAULT_THEME, found.theme || {});
+
+        syncInputsFromState();
+        updateNoticeEditorUI();
+        renderBulletsEditor();
+        switchTab('studio');
+        showToast('info', 'Loaded in Studio', 'पुराना बुलेटिन संपादन के लिए खुल गया है।');
+      };
+
+      window.deleteHistoryBanner = async function (id) {
+        state.banners = state.banners.filter((b) => b.id !== id);
+        if (state.editingBannerId === id) state.editingBannerId = null;
+        await dbSet('banners', state.banners);
+        updateGlobalBadges();
+        renderHistoryView();
+        showToast('info', 'Banner Deleted', 'बैनर हिस्ट्री से हटा दिया गया है।');
+      };
+
+      window.exportBackupJSON = function () {
+        const payload = {
+          app: 'RGA DIGITAL SEVA – NEWS STUDIO',
+          exportedAt: new Date().toISOString(),
+          qrAsset: state.qrAsset,
+          settings: state.settings,
+          banners: state.banners,
+          downloads: state.downloads
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        triggerBlobDownload(blob, 'RGA-Digital-Seva-Backup-' + getTodayISO() + '.json');
+        showToast('success', 'Backup Exported', 'JSON बैकअप फाइल डाउनलोड हो गई है।');
+      };
+
+      window.importBackupJSON = function (event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async function () {
+          try {
+            const parsed = JSON.parse(reader.result);
+            if (!parsed || parsed.app !== 'RGA DIGITAL SEVA – NEWS STUDIO') {
+              throw new Error('Invalid RGA Digital Seva backup file.');
+            }
+            if (parsed.qrAsset && parsed.qrAsset.dataUrl) {
+              state.qrAsset = parsed.qrAsset;
+              await dbSet('qrAsset', state.qrAsset);
+            }
+            if (parsed.settings) {
+              state.settings = Object.assign({}, DEFAULT_SETTINGS, parsed.settings);
+              await dbSet('settings', state.settings);
+            }
+            if (Array.isArray(parsed.banners)) {
+              state.banners = parsed.banners;
+              await dbSet('banners', state.banners);
+            }
+            if (Array.isArray(parsed.downloads)) {
+              state.downloads = parsed.downloads;
+              await dbSet('downloads', state.downloads);
+            }
+            updateGlobalBadges();
+            renderHistoryView();
+            renderBannerPreview();
+            showToast('success', 'Backup Restored', 'सभी पुराने बैनर और QR कोड सफलतापूर्वक वापस आ गए हैं।');
+          } catch (err) {
+            showToast('error', 'Import Failed', err.message || 'Invalid JSON file.');
+          }
+        };
+        reader.readAsText(file);
+        event.target.value = '';
+      };
+
+      // ======================================================================
+      // 13. QR ASSET MANAGER & BRAND SETTINGS HANDLERS
+      // ======================================================================
+      window.handleQRUpload = function (event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        if (!file.type.startsWith('image/')) {
+          showToast('error', 'Invalid File', 'Please select a PNG, JPG, or WebP QR code image.');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = function () {
+          const dataUrl = reader.result;
+          const img = new Image();
+          img.onload = async function () {
+            state.qrAsset = {
+              dataUrl: dataUrl,
+              fileName: file.name,
+              width: img.naturalWidth,
+              height: img.naturalHeight,
+              uploadedAt: new Date().toISOString()
+            };
+            await dbSet('qrAsset', state.qrAsset);
+            const chk = document.getElementById('chk-qr-unlock');
+            if (chk) chk.checked = false;
+            toggleQRUnlock();
+            updateGlobalBadges();
+            renderQRManagerView();
+            renderBannerPreview();
+            showToast('success', 'Original QR Code Locked & Saved', file.name + ' (' + img.naturalWidth + '×' + img.naturalHeight + 'px) is now permanent.');
+          };
+          img.src = dataUrl;
+        };
+        reader.readAsDataURL(file);
+        event.target.value = '';
+      };
+
+      window.toggleQRUnlock = function () {
+        const chk = document.getElementById('chk-qr-unlock');
+        const btn = document.getElementById('btn-qr-replace');
+        if (!chk || !btn) return;
+        btn.disabled = !chk.checked;
+        btn.textContent = chk.checked ? '🔓 Replace Original QR Code' : '🔒 Replace Original QR Code';
+      };
+
+      function collectSettingsFromInputs() {
+        const getVal = (id, def) => {
+          const el = document.getElementById(id);
+          if (!el) return def;
+          return el.value;
+        };
+        return {
+          brandName: getVal('set-brand-name', DEFAULT_SETTINGS.brandName),
+          topLabel: getVal('set-top-label', DEFAULT_SETTINGS.topLabel),
+          tagline: getVal('set-tagline', DEFAULT_SETTINGS.tagline),
+          emblemLine1: getVal('set-emblem-l1', DEFAULT_SETTINGS.emblemLine1),
+          emblemLine2: getVal('set-emblem-l2', DEFAULT_SETTINGS.emblemLine2),
+          emblemLine3: getVal('set-emblem-l3', DEFAULT_SETTINGS.emblemLine3),
+          breakingLabel: getVal('set-breaking-label', DEFAULT_SETTINGS.breakingLabel),
+          datePrefix: getVal('set-date-prefix', DEFAULT_SETTINGS.datePrefix),
+          defaultSourceText: getVal('set-default-source-text', DEFAULT_SETTINGS.defaultSourceText),
+          sectionHindi: getVal('set-section-hindi', DEFAULT_SETTINGS.sectionHindi),
+          sectionEn: getVal('set-section-en', DEFAULT_SETTINGS.sectionEn),
+          verifiedLabel: getVal('set-verified-label', DEFAULT_SETTINGS.verifiedLabel),
+          noticeHeaderLabel: getVal('set-notice-header-label', DEFAULT_SETTINGS.noticeHeaderLabel),
+          watermarkText: getVal('set-watermark-text', DEFAULT_SETTINGS.watermarkText),
+          watermarkSub: getVal('set-watermark-sub', DEFAULT_SETTINGS.watermarkSub),
+          watermarkOpacity: parseInt(document.getElementById('set-watermark-opacity')?.value || '8', 10),
+          footerJoinText: getVal('set-footer-join', DEFAULT_SETTINGS.footerJoinText),
+          officialChannelName: getVal('set-channel-name', DEFAULT_SETTINGS.officialChannelName),
+          defaultFooterMessage: getVal('set-footer-msg', DEFAULT_SETTINGS.defaultFooterMessage),
+          scanChannelLabel: getVal('set-scan-label', DEFAULT_SETTINGS.scanChannelLabel)
+        };
+      }
+
+      window.liveUpdateBrandSettings = function () {
+        state.settings = collectSettingsFromInputs();
+        renderBannerPreview();
+      };
+
+      window.saveBrandSettingsForm = async function (event) {
+        event.preventDefault();
+        state.settings = collectSettingsFromInputs();
+        await dbSet('settings', state.settings);
+        renderBannerPreview();
+        showToast('success', 'All Words Saved!', 'सभी शब्द अपडेट हो गए हैं और बैनर पर लागू कर दिए गए हैं।');
+      };
+
+      window.resetAllBrandSettingsToDefault = async function () {
+        state.settings = Object.assign({}, DEFAULT_SETTINGS);
+        await dbSet('settings', state.settings);
+        renderSettingsView();
+        renderBannerPreview();
+        showToast('info', 'Reset to Default', 'सभी शब्द वापस डिफ़ॉल्ट RGA DIGITAL SEVA पर सेट कर दिए गए हैं।');
+      };
+
+      // ======================================================================
+      // 14. VIEW RENDERERS (DASHBOARD, QR MANAGER, HISTORY, SETTINGS)
+      // ======================================================================
+      function updateGlobalBadges() {
+        const hasQR = Boolean(state.qrAsset && state.qrAsset.dataUrl);
+        const warnStrip = document.getElementById('global-qr-warning');
+        const navAlert = document.getElementById('nav-qr-alert');
+        if (warnStrip) warnStrip.classList.toggle('hidden', hasQR);
+        if (navAlert) navAlert.classList.toggle('hidden', hasQR);
+
+        const navCount = document.getElementById('nav-history-count');
+        if (navCount) navCount.textContent = String(state.banners.length);
+      }
+
+      function renderDashboardView() {
+        document.getElementById('dash-total-banners').textContent = String(state.banners.length);
+        document.getElementById('dash-download-count').textContent = state.downloads.length + ' Exports';
+
+        const hasQR = Boolean(state.qrAsset && state.qrAsset.dataUrl);
+        const qrBadge = document.getElementById('dash-qr-badge');
+        const qrDesc = document.getElementById('dash-qr-desc');
+        if (hasQR) {
+          qrBadge.textContent = '✓ ACTIVE';
+          qrBadge.className = 'text-[11px] font-extrabold uppercase tracking-wider text-emerald-900 bg-emerald-100 px-2.5 py-1 rounded-full';
+          qrDesc.textContent = 'Locked: ' + state.qrAsset.fileName + ' (' + state.qrAsset.width + '×' + state.qrAsset.height + 'px)';
+        } else {
+          qrBadge.textContent = '⚠️ MISSING';
+          qrBadge.className = 'text-[11px] font-extrabold uppercase tracking-wider text-red-900 bg-red-100 px-2.5 py-1 rounded-full';
+          qrDesc.textContent = 'Critical: Upload your authentic WhatsApp QR image.';
+        }
+
+        const recentWrap = document.getElementById('dash-recent-banners');
+        if (state.banners.length === 0) {
+          recentWrap.innerHTML = '<p class="text-xs text-slate-400 py-8 text-center">No banners saved yet. Click Create New Banner.</p>';
+        } else {
+          recentWrap.innerHTML = state.banners
+            .slice(0, 4)
+            .map((b) => {
+              return (
+                '<div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-3">' +
+                '<div class="min-w-0 flex-1">' +
+                '<p class="font-hindi text-xs font-bold text-slate-900 truncate">' + escapeHTML(b.headline) + '</p>' +
+                '<p class="text-[11px] text-slate-500 mt-0.5">DATE: ' + formatBannerDate(b.newsDate) + ' • ' + b.bullets.length + ' bullets' + (b.noticeAsset ? ' • 📎 Notice' : '') + '</p>' +
+                '</div>' +
+                '<button onclick="editHistoryBanner(\'' + b.id + '\')" class="shrink-0 bg-[#0B1F44] hover:bg-[#C81E1E] text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg transition">Edit</button>' +
+                '</div>'
+              );
+            })
+            .join('');
+        }
+
+        const dlWrap = document.getElementById('dash-download-logs');
+        if (state.downloads.length === 0) {
+          dlWrap.innerHTML = '<p class="text-xs text-slate-400 py-8 text-center">No PDF or PNG downloads logged yet.</p>';
+        } else {
+          dlWrap.innerHTML = state.downloads
+            .slice(0, 4)
+            .map((d) => {
+              const badgeCls = d.format === 'PDF'
+                ? 'bg-red-100 text-red-800'
+                : d.format === 'PNG'
+                ? 'bg-blue-100 text-blue-800'
+                : 'bg-slate-200 text-slate-800';
+              return (
+                '<div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2">' +
+                '<div class="min-w-0 flex-1">' +
+                '<p class="font-hindi text-xs font-bold text-slate-800 truncate">' + escapeHTML(d.bannerHeadline) + '</p>' +
+                '<p class="text-[10px] text-slate-500">' + new Date(d.timestamp).toLocaleString() + '</p>' +
+                '</div>' +
+                '<span class="shrink-0 text-[10px] font-black px-2 py-1 rounded ' + badgeCls + '">' + d.format + '</span>' +
+                '</div>'
+              );
+            })
+            .join('');
+        }
+      }
+
+      function renderQRManagerView() {
+        const hasQR = Boolean(state.qrAsset && state.qrAsset.dataUrl);
+        const statusPill = document.getElementById('qr-mgr-status-pill');
+        const prevWrap = document.getElementById('qr-mgr-preview-wrap');
+        const emptyWrap = document.getElementById('qr-mgr-empty-wrap');
+        const metaBox = document.getElementById('qr-mgr-meta-box');
+        const initBtn = document.getElementById('btn-qr-initial-upload');
+        const replaceBox = document.getElementById('qr-admin-replace-box');
+
+        if (hasQR) {
+          statusPill.textContent = '✓ PERMANENT QR ACTIVE';
+          statusPill.className = 'bg-emerald-100 text-emerald-900 text-xs font-extrabold px-3.5 py-1.5 rounded-full';
+          document.getElementById('qr-mgr-preview-img').src = state.qrAsset.dataUrl;
+          prevWrap.classList.remove('hidden');
+          prevWrap.classList.add('flex');
+          emptyWrap.classList.add('hidden');
+          metaBox.classList.remove('hidden');
+          document.getElementById('qr-meta-name').textContent = state.qrAsset.fileName;
+          document.getElementById('qr-meta-dims').textContent = state.qrAsset.width + ' × ' + state.qrAsset.height + ' px';
+          document.getElementById('qr-meta-date').textContent = new Date(state.qrAsset.uploadedAt).toLocaleString();
+          initBtn.classList.add('hidden');
+          replaceBox.classList.remove('hidden');
+        } else {
+          statusPill.textContent = '⚠️ QR MISSING';
+          statusPill.className = 'bg-red-100 text-red-900 text-xs font-extrabold px-3.5 py-1.5 rounded-full';
+          prevWrap.classList.add('hidden');
+          prevWrap.classList.remove('flex');
+          emptyWrap.classList.remove('hidden');
+          metaBox.classList.add('hidden');
+          initBtn.classList.remove('hidden');
+          replaceBox.classList.add('hidden');
+        }
+      }
+
+      function renderHistoryView() {
+        document.getElementById('hist-total-label').textContent = String(state.banners.length);
+        const grid = document.getElementById('history-cards-grid');
+        if (state.banners.length === 0) {
+          grid.innerHTML =
+            '<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-12 text-center space-y-3">' +
+            '<h3 class="text-lg font-black text-slate-800">No Saved Banners Yet</h3>' +
+            '<p class="text-xs text-slate-500">Create a news banner in the Studio and click "Generate Banner & Save to History".</p>' +
+            '<button onclick="switchTab(\'studio\')" class="bg-[#C81E1E] text-white text-xs font-extrabold px-5 py-2.5 rounded-xl">+ Go to Banner Studio</button>' +
+            '</div>';
+          return;
+        }
+
+        grid.innerHTML = state.banners
+          .map((b) => {
+            const thumbHtml = b.thumbnailDataUrl
+              ? '<img src="' + b.thumbnailDataUrl + '" alt="Preview" class="h-full w-auto object-contain rounded shadow-sm border border-slate-200" />'
+              : '<div class="text-center text-slate-400 text-xs font-bold">A4 MASTER BULLETIN</div>';
+
+            return (
+              '<div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between">' +
+              '<div>' +
+              '<div class="h-52 bg-slate-100 border-b border-slate-200 flex items-center justify-center p-3 overflow-hidden">' + thumbHtml + '</div>' +
+              '<div class="p-4 space-y-2">' +
+              '<div class="flex items-center justify-between text-[11px] font-bold text-slate-500">' +
+              '<span>DATE: ' + formatBannerDate(b.newsDate) + '</span>' +
+              '<span>' + b.bullets.length + ' Bullets' + (b.noticeAsset ? ' • 📎 Notice' : '') + '</span>' +
+              '</div>' +
+              '<h3 class="font-hindi font-bold text-sm text-[#0B1F44] line-clamp-2 leading-snug">' + escapeHTML(b.headline) + '</h3>' +
+              '<p class="text-[10px] text-slate-400">Saved: ' + new Date(b.updatedAt).toLocaleString() + '</p>' +
+              '</div>' +
+              '</div>' +
+              '<div class="px-4 pb-4 pt-2 border-t border-slate-100 flex items-center gap-2">' +
+              '<button onclick="editHistoryBanner(\'' + b.id + '\')" class="flex-1 bg-[#0B1F44] hover:bg-slate-800 text-white text-xs font-extrabold py-2 px-3 rounded-lg transition">Edit / Export</button>' +
+              '<button onclick="deleteHistoryBanner(\'' + b.id + '\')" class="px-3 py-2 rounded-lg bg-red-50 hover:bg-red-100 text-[#C81E1E] text-xs font-extrabold transition" title="Delete">Delete</button>' +
+              '</div>' +
+              '</div>'
+            );
+          })
+          .join('');
+      }
+
+      function renderSettingsView() {
+        const S = Object.assign({}, DEFAULT_SETTINGS, state.settings);
+        document.getElementById('set-brand-name').value = S.brandName;
+        document.getElementById('set-top-label').value = S.topLabel;
+        document.getElementById('set-tagline').value = S.tagline;
+        document.getElementById('set-emblem-l1').value = S.emblemLine1;
+        document.getElementById('set-emblem-l2').value = S.emblemLine2;
+        document.getElementById('set-emblem-l3').value = S.emblemLine3;
+        document.getElementById('set-breaking-label').value = S.breakingLabel;
+        document.getElementById('set-date-prefix').value = S.datePrefix;
+        document.getElementById('set-default-source-text').value = S.defaultSourceText;
+        document.getElementById('set-section-hindi').value = S.sectionHindi;
+        document.getElementById('set-section-en').value = S.sectionEn;
+        document.getElementById('set-verified-label').value = S.verifiedLabel;
+        document.getElementById('set-notice-header-label').value = S.noticeHeaderLabel;
+        document.getElementById('set-watermark-text').value = S.watermarkText;
+        document.getElementById('set-watermark-sub').value = S.watermarkSub;
+        document.getElementById('set-watermark-opacity').value = String(S.watermarkOpacity || 8);
+        document.getElementById('set-wm-opacity-val').textContent = (S.watermarkOpacity || 8) + '%';
+        document.getElementById('set-footer-join').value = S.footerJoinText;
+        document.getElementById('set-channel-name').value = S.officialChannelName;
+        document.getElementById('set-footer-msg').value = S.defaultFooterMessage;
+        document.getElementById('set-scan-label').value = S.scanChannelLabel;
+      }
+
+      // ======================================================================
+      // 15. SAFE APPLICATION BOOTSTRAP
+      // ======================================================================
+      async function initApp() {
+        try {
+          await openDatabase();
+          const [storedQR, storedSettings, storedBanners, storedDownloads] = await Promise.all([
+            dbGet('qrAsset'),
+            dbGet('settings'),
+            dbGet('banners'),
+            dbGet('downloads')
+          ]);
+
+          if (storedQR && storedQR.dataUrl) state.qrAsset = storedQR;
+          if (storedSettings) state.settings = Object.assign({}, DEFAULT_SETTINGS, storedSettings);
+          if (Array.isArray(storedBanners)) state.banners = storedBanners;
+          if (Array.isArray(storedDownloads)) state.downloads = storedDownloads;
+
+          syncInputsFromState();
+          updateNoticeEditorUI();
+          renderBulletsEditor();
+          updateGlobalBadges();
+          renderDashboardView();
+          renderBannerPreview();
+
+          window.addEventListener('resize', () => {
+            if (state.activeTab === 'studio') fitPreviewToScreen();
+          });
+        } catch (err) {
+          console.error('Initialization recovery:', err);
+          syncInputsFromState();
+          updateNoticeEditorUI();
+          renderBulletsEditor();
+          renderDashboardView();
+          renderBannerPreview();
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
